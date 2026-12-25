@@ -1,0 +1,564 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffb254"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><title>Μαθαίνω να τρέφομαι</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffb254 linear-gradient(140deg,#ffd48d,#ffa644 75%) fixed;color:#183a34;font:17px/1.45 system-ui,sans-serif;min-height:100vh}main{max-width:950px;margin:auto;padding:26px 20px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:750;font-size:15px}header span{font-size:12px;background:#ffffff65;border-radius:20px;padding:6px 12px}button,input,select{font:inherit;color:inherit;max-width:100%;border:0;border-radius:14px;padding:12px;background:#fff9e9;min-height:48px}button{cursor:pointer;font-weight:700;transition:.15s}button:hover{transform:translateY(-2px);filter:brightness(.96)}button:active{transform:scale(.98)}button:focus-visible{outline:4px solid #842c00}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6.3vw,64px);line-height:1.04;letter-spacing:-.045em}h2{font-size:23px;line-height:1.22}p{margin-top:8px}small,.hint{font-size:14px;color:#425c55}.hero{display:flex;align-items:center;justify-content:space-between;padding:18px 2% 12px}.hero svg{width:35%;flex-shrink:0;transform:rotate(-12deg)}.hero p{font-size:19px;margin-top:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box,.card{background:#fff8e9;padding:24px;border-radius:24px;box-shadow:0 6px 0 #8e440c22}.card{text-align:left;display:flex;flex-direction:column;align-items:start;color:#124c3a}.card:nth-child(2){color:#20497c;background:#f3f7ff}.card p{font-weight:450;color:#344a43;margin-bottom:20px}.card b,.primary{background:#146049;color:white;border-radius:14px;padding:13px 17px;width:100%;display:flex;justify-content:space-between}.card:nth-child(2) b{background:#25578e}.card b{margin-top:auto}.icon{width:60px;height:60px;background:#d6eed9;border-radius:18px;padding:11px;margin-bottom:16px}.card:nth-child(2) .icon{background:#dce9ff}nav{margin:22px 0 16px;flex-wrap:wrap}nav button{flex:1;background:#ffffff85;font-size:15px}footer{font-size:13px;text-align:center;margin:20px 0}.box{margin:16px 0}.box button:not(.primary),input,select{background:#f2e9d8}label{display:block;font-weight:650;margin:12px 0 6px}input,select{width:100%;min-width:0}nav .on,.box button.on{background:#183a34;color:white}.row>*{min-width:0}.row button{flex:1}.primary{justify-content:center;margin-top:18px}.item{padding:10px 0;border-bottom:1px solid #e8dcc5}.item button{flex:0 0 46px}strong{font-size:21px}.stat{background:#e2f0db;padding:12px;border-radius:15px}.stat small{display:block}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:14px 0}summary{cursor:pointer;font-weight:bold}#warning{text-align:center;font-size:14px;font-weight:bold}input[type=range]{accent-color:#146049;padding:0}
+@media(max-width:640px){main{padding:16px 13px}.grid{grid-template-columns:1fr;gap:12px}.hero{padding:26px 0 20px}.hero p{font-size:15px}.hero svg{width:32%}.card,.box{padding:17px}.card{display:block}.icon{float:left;width:46px;height:46px;padding:8px;margin:0 12px 6px 0}.card p{font-size:15px;margin-bottom:14px}.card b{clear:both;padding:10px 14px}h2{font-size:20px}.card h2{padding-top:2px}nav{gap:7px;margin:14px 0}nav button,header{font-size:13px}nav button{padding:9px 5px}header span{padding:4px 8px}button{font-size:15px}.row{gap:6px}.row button{padding:9px 5px}body{font-size:16px}}
+#prof .adjust{display:flex;align-items:center;gap:12px}
+#prof .adjust button{flex:0 0 48px;background:#d9ecda;color:#124c3a;font-size:23px;padding:4px;touch-action:manipulation}
+#prof .adjust input{min-width:0;pointer-events:none;opacity:1;accent-color:#146049}
+#prof .adjust input:enabled{pointer-events:auto;touch-action:pan-y}
+#prof .adjust+button[aria-pressed=true]{background:#146049;color:white}
+#prof output{color:#146049}
+#prof .hint{margin:22px 0 12px;padding:12px;background:#e2f0db;border-radius:12px}
+dialog{border:none;border-radius:22px;background:#fff8e9;color:inherit;width:min(440px,94vw);padding:22px}dialog::backdrop{background:#102b27aa}dialog input,dialog select{background:#f2e9d8}footer a{color:inherit;line-height:2;font-weight:650}.datebox{position:relative;text-align:center;font-size:clamp(17px,4vw,25px);font-weight:bold;padding:10px 0}.datebox input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.datebox:focus-within{outline:2px solid}.item button{font-size:21px;padding:5px}.item button:last-child{color:#943b24}
+.energy{margin:18px 0 8px;padding:14px;background:#dfeafa;border-radius:16px}.energy .stat{background:#f4f8ff}.energy .stats{grid-template-columns:1fr 1fr}.energy .stat small{font-size:13px}.energy strong{font-size:19px}.check{display:flex;align-items:center;gap:12px}.check input{width:24px;flex-shrink:0;accent-color:#146049}#err,#msg{color:#963323}#prof details{margin:15px 0;font-size:14px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(115px,44%),1fr))}.stat{overflow-wrap:anywhere}
+.dayrow{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:12px;padding:15px 12px;margin:6px 0}.dayrow small{text-align:right;font-weight:500}.dayrow:hover,.dayrow:active,#choices button:hover,#choices button:active{transform:none}.dayrow:after{content:'›';font-size:23px}
+#choices{max-height:min(32dvh,230px);overflow:auto;overscroll-behavior:contain;margin:6px 0}#choices button{display:block;width:100%;text-align:left;border-bottom:1px solid #e6dbc5;border-radius:4px;padding:10px;font-weight:550}#choices button:focus,#choices button:hover{background:#d6eed9}#food{font-size:16px}#entry{max-height:92dvh}#submitEntry[hidden]{display:none}
+.stat.green{background:#c9efce;color:#104627}.stat.amber{background:#ffdb9d;color:#6b3700}.stat.red{background:#ffc7c3;color:#811d20}.stat.pending{background:#ecece7;color:#464d50}.stat small{color:inherit;font-size:13px}.stat .status{font-weight:bold;margin:5px 0 2px}.guide{margin:12px 0;font-size:14px}.energy small{display:block}
+.eline{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #c0d3e2;font-size:15px}.eline b{white-space:nowrap;font-size:19px}.energy small{padding-top:10px}
+#learn{max-height:85dvh}#learn h3{margin-top:16px;font-size:17px}#learn details{padding:12px 0;border-bottom:1px solid #dfdac4}#learn p{font-size:15px}
+#result .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#result .tiles button.stat{text-align:left;padding:10px;display:block;font-weight:450;font-size:14px;line-height:1.28;position:relative}
+.tiles strong{font-size:clamp(16px,4.4vw,22px)}.tiles small:first-child{font-weight:700;margin-bottom:6px}
+#result .stat.green{background:#c9efce}#result .stat.red{background:#ffc7c3}#result .stat.amber{background:#ffdb9d}#result .stat.pending{background:#ecece7}
+@media(max-width:470px){#result .box{padding:12px}#result .tiles{gap:5px}#result .tiles button.stat{padding:9px 5px}#result .tiles small{font-size:12px}#result .tiles small:first-child{font-size:clamp(10px,2.9vw,13px)}}
+@media(max-width:350px){#result .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#result .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;container-type:inline-size}
+#result .tiles button.stat{padding:13px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.28;gap:4px;min-width:0;font-variant-numeric:tabular-nums}
+.what{font-weight:750;font-size:clamp(11px,3.55cqw,18px);letter-spacing:-.025em}
+.measure{font-size:clamp(12px,3.65cqw,16px)}
+.pair{font-size:clamp(13px,4.05cqw,20px);font-weight:550;letter-spacing:-.025em}
+.pair b{font-size:1.16em;font-weight:800}
+#readout{margin:12px 0}#readout small{margin-top:5px;font-size:15px}
+@media(max-width:350px){#result .tiles{gap:4px}#result .box{padding:9px}.what{font-size:10px}.pair{font-size:12px}}
+.amountFields{display:grid;grid-template-columns:32% 1fr;gap:10px}.amountFields label{min-width:0;font-size:15px}.amountFields input,.amountFields select{font-size:16px;padding:10px 6px;margin-top:6px;font-weight:500}#preview{background:#dcefdc;text-align:center;padding:9px;border-radius:12px;font-weight:650;margin-top:5px}#preview:empty{display:none}.today{max-width:620px;margin:12px auto;text-align:center}.today button{width:100%;margin-top:12px;padding:16px}.today+nav{max-width:620px;margin:15px auto}.hero{max-width:670px;margin:auto}
+ .period{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.period button[aria-pressed=true]{background:#125c48;color:#fff}.trendline{padding:14px 16px;border-radius:16px;line-height:1.45;margin:12px 0;font-size:17px}.trendline b{display:block;font-size:15px;margin-bottom:3px}.over,.under{background:#ffdfae;color:#683409}.good{background:#d7efd6;color:#124b30}
+
+.today+nav{display:grid;grid-template-columns:1fr 1.22fr 1fr}
+.today+nav button{font-weight:850;font-size:clamp(13px,3.8vw,17px);padding:11px 2px;color:white;box-shadow:0 4px 0 #79380032}
+.today+nav svg{display:block;width:25px;height:25px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.today+nav button:first-child{background:#08734f}
+.today+nav button:nth-child(2),#view .today button:last-child,#view button.newDay{background:#1b5ca6;color:white}
+.today+nav button:last-child,#view button.trendLink,.period button[aria-pressed=true]{background:#bb294c;color:white}
+#view button.routine{background:#e8dcff;color:#542b86}
+#view button.newDay,#view button.trendLink,#view button.routine,.today button{font-weight:800}
+.privacy{max-width:620px;margin:24px auto;text-align:center}.privacy summary{font-weight:750;cursor:pointer}
+#erase{background:#fff3e5;color:#92223a;margin:10px auto}
+@media(max-width:350px){.today+nav{gap:4px;grid-template-columns:1fr 1.3fr 1fr}.today+nav button{font-size:12px}}
+
+.goalPanel{margin:18px 0;padding:14px;border-radius:20px;background:#52369f;color:#fff;box-shadow:0 4px 0 #36196d30}
+#prof .goalPanel label{display:block;color:white;font-size:19px;font-weight:850;margin:0 0 8px}
+#prof #aim{display:block;width:100%;margin:0;background:#ffdb65;color:#30204e;font-size:clamp(14px,4vw,17px);font-weight:800;padding:12px 8px;white-space:normal;min-height:50px}
+#prof #aimInfo{display:block;margin:10px 1px 0;color:#fff;font-size:15px;line-height:1.45}
+#aim:focus-visible{outline:3px solid white;outline-offset:2px}
+@media(max-width:370px){#prof .goalPanel{padding:10px;margin-inline:-7px}#prof #aim{font-size:13px;padding-inline:4px}}
+#installApp{display:block;width:100%;margin:1.1rem auto 0;background:#513794;color:white;font-size:17px;font-weight:800;max-width:620px}#installApp[hidden]{display:none}#updateApp{background:#ffdfaa;padding:8px 14px;min-height:44px;font-size:14px}#updateInfo,#offlineNotice{display:block}#helpInstall{background:#fff7e6}#helpInstall p{line-height:1.6}</style>
+<main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.18</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br>Τα δεδομένα μένουν στη συσκευή σου.</footer></main>
+<script>
+let installRequest
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+function showInstallButton(){const b=document.getElementById('installApp');if(b)b.hidden=standalone()}
+addEventListener('beforeinstallprompt',event=>{event.preventDefault();installRequest=event;showInstallButton()})
+addEventListener('appinstalled',()=>{installRequest=null;const b=document.getElementById('installApp');if(b)b.hidden=true})
+async function installAppNow(){
+ if(installRequest){
+  try{const p=installRequest;installRequest=null;await p.prompt();await p.userChoice;return}catch{}
+ }
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ document.getElementById('instructions').textContent=ios?'Άνοιξε τη σελίδα στο Safari. Πάτησε Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας → Προσθήκη. Αν εμφανιστεί η επιλογή «Άνοιγμα ως εφαρμογής ιστού», ενεργοποίησέ την.':'Άνοιξε τη σελίδα στο Chrome. Στο μενού ⋮ επίλεξε «Προσθήκη στην αρχική οθόνη» ή «Εγκατάσταση εφαρμογής», αν διατίθεται. Σε υπολογιστή αναζήτησε το εικονίδιο εγκατάστασης στη γραμμή διεύθυνσης.'
+ document.getElementById('helpInstall').showModal()
+}
+async function checkNew(){
+ const b=document.getElementById('updateApp'),m=document.getElementById('updateInfo')
+ b.disabled=true;m.textContent='Έλεγχος…'
+ try{
+ const r=await fetch('./sw.js?check='+Date.now(),{cache:'no-store'})
+ if(!r.ok)throw Error()
+ const version=(await r.text()).match(/const VERSION='([^']+)'/)?.[1]
+ if(!version)throw Error()
+ const reg=await navigator.serviceWorker.getRegistration('./')
+ if(!reg)throw Error()
+ await reg.update()
+ if(version==='0.18'){m.textContent='Έχεις την έκδοση 0.18.';return}
+ const w=reg.installing||reg.waiting
+ if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
+ const timer=setTimeout(fail,15000)
+ w.addEventListener('statechange',()=>{if(w.state==='activated'){clearTimeout(timer);ok()}else if(w.state==='redundant'){clearTimeout(timer);fail()}})
+ })
+ const url=new URL(location.href);url.searchParams.set('v',version);location.replace(url)
+ }catch{m.textContent='Δεν έγινε έλεγχος. Δοκίμασε ξανά με σύνδεση στο Internet.'}finally{b.disabled=false}
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{document.getElementById('offlineNotice').textContent='Δεν ολοκληρώθηκε η αποθήκευση για χρήση χωρίς σύνδεση.'})
+</script>
+<script src="foods.js"></script><script>
+const $=id=>document.getElementById(id),view=$('view'),key='diatrofi-preview-01',iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>iso(new Date())
+let data={days:{},profile:{}},date=today(),food=0
+function warn(){$('warning').textContent='Δεν είναι διαθέσιμη η αποθήκευση. Οι αλλαγές ισχύουν μόνο όσο μένει ανοιχτή η σελίδα.'}
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}}
+const art=`<svg viewBox="0 0 300 270" aria-hidden="true"><ellipse cx="153" cy="145" rx="120" ry="118" fill="#ab531d" opacity=".22"/><circle cx="150" cy="132" r="118" fill="#fffbed"/><circle cx="150" cy="132" r="98" fill="#f3ebd5" stroke="#e6d9bb" stroke-width="3"/><g fill="#39874d"><ellipse cx="111" cy="92" rx="38" ry="43"/><circle cx="162" cy="80" r="36"/><circle cx="201" cy="115" r="38"/><circle cx="96" cy="146" r="36"/></g><g fill="#93c64a"><path d="M142 129Q72 130 69 84Q137 73 142 129M153 117Q129 50 182 47Q211 95 153 117M167 135Q193 73 234 110Q214 163 167 135"/></g><g fill="#e94d2d" stroke="#ff7450" stroke-width="5"><circle cx="129" cy="77" r="19"/><circle cx="203" cy="100" r="17"/><circle cx="83" cy="134" r="16"/></g><path fill="#fffdf3" d="M146 145C177 99 240 115 232 155S201 224 165 205Q119 188 146 145"/><circle cx="187" cy="163" r="27" fill="#ffb000"/><path fill="#dae964" stroke="#205d37" stroke-width="8" d="M80 159Q86 116 127 119Q158 125 153 182Q149 224 106 209Q73 194 80 159"/><circle cx="115" cy="175" r="23" fill="#a55429"/><circle cx="109" cy="168" r="8" fill="#ca7841"/><g fill="#fff9db"><rect x="150" y="93" width="23" height="23" rx="4"/><rect x="98" y="98" width="17" height="17" rx="3"/></g></svg>`
+const icon=d=>`<svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="${d}"/></svg>`
+function home(){track('home');date=today();view.innerHTML=`<section class="hero"><div><h1>Μαθαίνω<br>να τρέφομαι</h1></div>${art}</section>
+<div class="box today"><h2>Σήμερα · ${new Date().toLocaleDateString('el-GR',{day:'numeric',month:'long'})}</h2>
+<button class="primary" onclick="date=today();journal();editor()">＋ Προσθήκη τροφίμου</button>
+<button onclick="date=today();journal()">Η εικόνα της ημέρας →</button></div>
+<nav><button onclick="profile()"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Προφίλ</button><button onclick="historyView()"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Ημερολόγιο</button><button onclick="weeks()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l7-7 4 4 7-9m-7 0h7v7"/></svg>Τάσεις</button></nav><button id="installApp" onclick="installAppNow()">↓ Εγκατάσταση</button><dialog id="helpInstall"><h2>Εγκατάσταση</h2><p id="instructions"></p><form method="dialog"><button class="primary">Κλείσιμο</button></form></dialog><div style="text-align:center;margin-top:12px"><button id="updateApp" onclick="checkNew()">↻ Έλεγχος για ενημερώσεις</button><small id="updateInfo" role="status"></small></div>`;showInstallButton();scrollTo(0,0)}
+const foods=[],records=[],micros=[],byCode={}
+for(const r of window.foodDB.foods){
+ const i=r.index
+ records[i]=r;byCode[r.id]=r
+ foods[i]=[r.name,r.measure,r.base,...r.values.slice(0,7),r.group]
+ micros[i]=r.values.slice(7,12).every(v=>v==null)?null:r.values.slice(7,12)
+}
+const aliases={30:['ρεβύθια'],33:['ζυμαρικά','σπαγγέτι'],44:['πατάτες βραστές'],8:['λάδι','λάδι ελιάς'],17:['χοιρινός κιμάς','χοιρινό κιμά','κιμά χοιρινό'],18:['μοσχαρίσιος κιμάς','μοσχαρίσιο κιμά','κιμά μοσχαρίσιο'],19:['μελιτζάνες'],20:['πατάτες'],21:['κρεμμύδια'],24:['αβγό ωμό']}
+records.forEach((r,i)=>aliases[i]=[...(aliases[i]||[]),...r.aliases])
+const unit=i=>records[i].unit,day=()=>data.days[date]||{list:[],done:false},options=(arr,n)=>arr.map((x,i)=>`<option value="${i}" ${i==n?'selected':''}>${x}</option>`).join(''),topbar=t=>`<nav><button onclick="previousPage()">← Πίσω</button><h2>${t}</h2></nav>`,sum=(l,k)=>l.reduce((s,x)=>s+foods[x.i][k]*x.q/100,0),fmt=x=>x.toLocaleString('el-GR',{maximumFractionDigits:1})
+let editIndex=-1
+function journal(){track('journal');
+ const title=new Date(date+'T12:00').toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+ view.innerHTML=`<nav><button onclick="previousPage()">← Πίσω</button><button onclick="historyView()">Ημερολόγιο</button></nav>
+ <label class="datebox">${title} ▾<input aria-label="Αλλαγή ημερομηνίας" type="date" value="${date}" max="${today()}" onclick="if(this.showPicker)this.showPicker()" onchange="if(this.value&&this.checkValidity()){date=this.value;journal()}else this.value=date"></label>
+ <section class="box"><button class="primary" style="margin:0" onclick="editor()">＋ Προσθήκη τροφίμου</button><button class="primary" style="background:#25578e;margin-top:10px" onclick="openMove()">＋ Προσθήκη δραστηριότητας</button><button style="width:100%;margin-top:10px" class="routine" onclick="profile(true)">${day().routine?'Επεξεργασία ρουτίνας ημέρας':'Σήμερα άλλαξε η ρουτίνα μου'}</button><div id="list"></div><div id="moves"></div><dialog id="move"></dialog></section>
+ <dialog id="learn"></dialog><div id="result" aria-live="polite"></div>
+ <dialog id="entry"><form onsubmit="add(event)"><h2 id="action"></h2><label for="food">Τρόφιμο</label><input id="food" type="search" autocomplete="off" placeholder="Γράψε π.χ. γάλα" enterkeyhint="search" aria-controls="choices"><div id="choices" aria-label="Αποτελέσματα"></div><div id="quantity"></div><button class="primary" id="submitEntry">Αποθήκευση</button><button type="button" style="width:100%" onclick="$('entry').close()">Ακύρωση</button></form></dialog>`
+ $('food').oninput=filterFood
+ $('food').onfocus=()=>{if(food>=0)$('food').select()}
+ $('food').onkeydown=e=>{
+  if(e.isComposing)return
+  const first=$('choices').querySelector('button')
+  if(e.key==='ArrowDown'&&first){e.preventDefault();first.focus()}
+  if(e.key==='Enter'){e.preventDefault();if(first&&!first.nextElementSibling)first.click();else if(first)first.focus();else if(food>=0)$('q').focus()}
+ }
+ $('choices').onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();(e.key==='ArrowDown'?e.target.nextElementSibling||e.target:e.target.previousElementSibling||$('food')).focus()
+  }
+ }
+ results();scrollTo(0,0)
+}
+const plainFood=t=>t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ')
+const collator=new Intl.Collator('el')
+const searchKeys=records.map((r,i)=>[r.name,...aliases[i]].map(plainFood))
+function filterFood(){
+ const q=plainFood($('food').value)
+ food=-1;$('quantity').replaceChildren();$('submitEntry').hidden=true
+ const hits=records.filter(Boolean).map(r=>r.index).filter(i=>!q||searchKeys[i].some(t=>t.startsWith(q)||t.includes(' '+q))).sort((a,b)=>Number(searchKeys[b][0]===q)-Number(searchKeys[a][0]===q)||Number(!searchKeys[a].some(t=>t.startsWith(q)))-Number(!searchKeys[b].some(t=>t.startsWith(q)))||Number(a>=45)-Number(b>=45)||collator.compare(foods[a][0],foods[b][0]))
+ $('choices').innerHTML=hits.map(i=>`<button type="button" onclick="pickFood(${i})">${foods[i][0]}</button>`).join('')||'<p role="status">Δεν βρέθηκε τρόφιμο. Δοκίμασε λιγότερα γράμματα.</p>'
+ $('choices').scrollTop=0
+}
+function pickFood(i){
+ food=i;$('food').value=foods[i][0];$('choices').replaceChildren();$('submitEntry').hidden=false
+ quantity();$('food').blur()
+}
+function editor(i=-1){
+ editIndex=i
+ const x=day().list[i]
+ $('action').textContent=x?'Διόρθωση τροφίμου':'Προσθήκη τροφίμου'
+ if(x)pickFood(x.i);else{$('food').value='';filterFood()}
+ $('entry').showModal()
+}
+function measures(i){
+ const r=records[i],u=r.measure,b=r.base
+ if(i>=45&&u==='g')return [['Γραμμάρια (g)',1]]
+ if(i>=45&&u==='κουταλάκι')return [['Κουταλάκι',b],['Κουταλιά σούπας',b*3],...(r.extra?[['Μερίδα',r.extra]]:[]),[unit(i)==='ml'?'ml':'Γραμμάρια (g)',1]]
+
+ const [,name,base]=foods[i],feminine=['μερίδα','φέτα','χούφτα','κονσέρβα','μπάλα','σκελίδα'].includes(name)
+ const weights=({6:[150,250,350],30:[150,250,350],31:[150,250,350],1:[150,250,330],9:[140,200,250],2:[250,350,450],0:[40,50,60],24:[40,50,60],3:[25,35,50],34:[25,35,50]})[i]||[Math.round(base*.7),base,Math.round(base*1.3)]
+ const adj=feminine?['Μικρή','Μεσαία','Μεγάλη']:['Μικρό','Μεσαίο','Μεγάλο']
+ let items=weights.map((w,k)=>[adj[k]+' '+name,w])
+ if([8,22,23,35,36].includes(i))items=[['Κουταλάκι γλυκού',i===35?7:Math.round(base/3)],['Κουταλιά σούπας',i===35?21:base]]
+ if(i===29)items.push(['Κουταλιά σούπας',5])
+ if(r.units.includes('κουτάλα'))items.push(['Κουτάλα',120])
+ if(r.units.includes('κουτάκι'))items.push(['Κουτάκι',330],['Μπουκάλι',500])
+ if(r.units.includes('τεμάχιο')&&u==='χούφτα')items.push(['Τεμάχιο',({F0472:1.2,F0474:1.2,F0475:1.2,F0480:1.3,F0481:1.6,F0482:1.6})[r.id]||1])
+ if(i===9||u==='κεσεδάκι')items.push(['Κουταλιά σούπας',15])
+ return [...items,[unit(i)==='ml'?'ml':'Γραμμάρια (g)',1]]
+}
+let measuresNow=[]
+function foodNote(r){
+ const pairs=Object.entries(r.ingredientsPer100)
+ const note=r.source==='reference'?r.description:r.source==='legacy'?'Δοκιμαστική τιμή έκδοσης 0.12':r.source==='USDA'?'Ενδεικτική αντιστοίχιση USDA · '+r.description+(r.estimatedFields?'<br>Εκτίμηση για '+Object.entries(r.estimatedFields).map(([field,id])=>(field==='sat_g'?'κορεσμένα':'ίνες')+' με βάση το τρόφιμο «'+byCode[id].name+'»').join(', '):''):pairs.length===1&&pairs[0][1]===100?'Ενδεικτική τιμή από παρόμοιο τρόφιμο · '+(byCode[pairs[0][0]]?.name||window.foodDB.ingredients?.[pairs[0][0]]?.name||'Gruyère'):'Εκτίμηση ανά 100 '+r.unit+' · '+pairs.map(([k,w])=>(byCode[k]?.name||window.foodDB.ingredients?.[k]?.name||({NDB20130:'Αλεύρι κριθαριού',NDB1023:'Γραβιέρα τύπου Gruyère',NDB15001:'Γαύρος ωμός'})[k])+' '+w+' g').join(' · ')
+ return '<details style="margin:10px 0;font-size:14px"><summary>≈ '+fmt(r.values[0])+' kcal / 100 '+r.unit+' · '+(r.source==='model'?'Εκτίμηση':'Πηγή')+'</summary><p>'+note+'</p></details>'
+}
+function quantity(){
+ const old=day().list[editIndex],x=old?.i===food?old:null
+ measuresNow=measures(food)
+ let idx=food===35||measuresNow.length===1?0:1,n=measuresNow.length===1?100:1
+ if(x){
+ n=x.w?x.q:(x.n??x.q/(foods[food][2]*(x.factor??1)))
+ const grams=x.q/n
+ idx=x.w?measuresNow.length-1:measuresNow.findIndex(a=>Math.abs(a[1]-grams)<.00001)
+ if(idx<0){idx=measuresNow.length-1;measuresNow.splice(idx,0,['Παλιά μονάδα ('+fmt(grams)+' '+unit(food)+')',grams])}
+ }
+ $('quantity').innerHTML=`<div class="amountFields"><label>Ποσότητα<input id="q" type="number" step="any" min="0.01" inputmode="decimal" required value="${n}" onfocus="this.select()" oninput="previewAmount()"></label><label>Είδος<select id="measure" onchange="previewAmount()">${options(measuresNow.map(a=>a[0]),idx)}</select></label></div><div id="preview" aria-live="polite"></div>${foodNote(records[food])}`
+ previewAmount()
+}
+function previewAmount(){
+ const exact=+$('measure').value===measuresNow.length-1,n=+$('q').value,scale=measuresNow[+$('measure').value][1]
+ $('q').max=exact?5000:50
+ $('preview').textContent=n<=0?'':!$('q').validity.valid?'Έλεγξε την ποσότητα και τη μονάδα.':exact?fmt(n)+' '+unit(food):fmt(n)+' × '+fmt(scale)+' '+unit(food)+' ≈ '+fmt(n*scale)+' '+unit(food)
+}
+function add(e){
+ e.preventDefault()
+ if(food<0||$('food').value!==foods[food][0]){filterFood();return}
+ const d=day(),n=+$('q').value,idx=+$('measure').value,[label,scale]=measuresNow[idx],exact=idx===measuresNow.length-1
+ const x={i:food,n,factor:scale/foods[food][2],w:+exact,q:n*scale,desc:exact?'':fmt(n)+' × '+label.toLocaleLowerCase('el')}
+ if(editIndex<0)d.list.push(x);else {x.upf=d.list[editIndex].i===food&&!!d.list[editIndex].upf;d.list[editIndex]=x}
+ d.done=false;data.days[date]=d;save();$('entry').close();results()
+}
+function removeItem(i){let d=day();d.list.splice(i,1);d.done=false;if(!d.list.length&&!acts(d).length&&!d.routine)delete data.days[date];save();results()}
+// Approximate trial nutrients per 100 g (milk per 100 ml). Unknown recipes stay null.
+const plantIDs=[3,5,6,10,11,14,15,19,20,21,25,26,27,28,29,30,31,32,36,37,38,39,40,41,44]
+function sources(l,fn,unit){
+ const amounts={}
+ for(const x of l)amounts[x.i]=(amounts[x.i]||0)+fn(x.i)*x.q/100
+ return Object.entries(amounts).filter(([i,n])=>n>.001).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([i,n])=>`<div class="row item"><span>${foods[i][0]}</span><b style="white-space:nowrap">${n<.05?'&lt;0,05':fmt(n)} ${unit}</b></div>`).join('')||'<p>Δεν προκύπτει πηγή από τις διαθέσιμες τιμές.</p>'
+}
+function nutrients(d){
+ const male=+data.profile.sex===2,known=!!+data.profile.sex
+ const refs=[known?(male?110:95):null,70,330,4,known?(male?350:300):null]
+ const names=['Βιταμίνη C','Βιταμίνη K','Β9 · Φυλλικό','Β12','Μαγνήσιο'],tips=['Πορτοκάλι, μπρόκολο','Σπανάκι, μπρόκολο','Φακές, σπανάκι','Σαρδέλες, αυγά','Αμύγδαλα, βρώμη']
+ const units=['mg','μg','μg','μg','mg']
+ let n=0,partial=d.list.some(x=>!micros[x.i]||micros[x.i].includes(null))
+ const detail=refs.map((ref,i)=>{
+ const f=id=>micros[id]?.[i]??0,val=d.list.reduce((s,x)=>s+f(x.i)*x.q/100,0)
+ if(ref&&val>=ref)n++
+ return `<details><summary>${names[i]} · ${!d.list.some(x=>micros[x.i]?.[i]!=null)?'—':ref?Math.floor(100*val/ref)+'%':'Χρειάζεται φύλο'}</summary><p>${partial?'Μερικό άθροισμα':'Εκτίμηση'} ≈ ${fmt(val)} ${units[i]}${ref?' / '+ref+' '+units[i]:''}</p>${sources(d.list,f,units[i])}<p>Πηγές · ${tips[i]}</p></details>`
+ }).join('')
+ return {title:'Βιταμίνες',val:known?n+' / 5':'Δες πηγές',msg:!known?'Χωρίς προφίλ':partial?'Ελλιπή στοιχεία':'Καλύφθηκαν',sub:'C, K, B9, B12 και Mg',color:!known||partial?'pending':n===5?'green':!d.done?'pending':n>=3?'amber':'red',body:`<p>Τέσσερις βιταμίνες και ένα μέταλλο, το μαγνήσιο. Μετράμε πόσες από τις πέντε αναφορές καλύφθηκαν χωριστά. Πάτησε σε κάθε γραμμή για τις πηγές.</p>${partial?'<p><b>Λείπουν τιμές για '+[...new Set(d.list.filter(x=>!micros[x.i]).map(x=>foods[x.i][0]))].join(', ')+'. Τα ποσοστά αφορούν μόνο τα γνωστά τρόφιμα.</b></p>':''}${detail}<p>Δοκιμαστικές τιμές τροφίμων για υγιείς ενήλικες. Μετά το κλείσιμο, 5 καλύψεις δίνουν πράσινο, 3–4 πορτοκαλί και 0–2 κόκκινο. Δεν διαπιστώνεται ανεπάρκεια από μία ημέρα.</p>`}
+}
+records.forEach((r,i)=>{const k=+r.id.slice(1);if(i>=45&&((k>=307&&k<=329)||(k>=338&&k<=395)||(k>=421&&k<=491)||(k>=501&&k<=506)))plantIDs.push(i)})
+function gut(d){
+ const amounts=new Map(),l=d.list
+ for(const x of l)if(!x.upf)amounts.set(x.i===44?20:x.i,(amounts.get(x.i===44?20:x.i)||0)+x.q)
+ const plants=plantIDs.filter(i=>(amounts.get(i)||0)>=foods[i][2]*.25)
+ const yogurt=records.reduce((a,r)=>a+(r.name.startsWith("Γιαούρτι")?(amounts.get(r.index)||0):0),0)>=50
+ const fibre=sum(l,7),marked=l.filter(x=>x.upf),share=sum(marked,3)/Math.max(sum(l,3),1)
+ const steps=[plants.length>0,plants.length>=3,fibre>=10,yogurt].filter(Boolean).length
+ let color='pending',msg='Σε εξέλιξη'
+ if(steps){color='green';msg='Θετικό βήμα'}
+ if(d.done&&steps<2){color='amber';msg='Λίγη ποικιλία'}
+ if(share>=.25){color='amber';msg='Μικτή εικόνα'}
+ if(d.done&&share>=.5){color='red';msg='Υψηλή συμμετοχή'}
+ const val=steps===1?'1 βήμα':steps+' βήματα'
+ const flags=l.map((x,j)=>`<label class="check"><input type="checkbox" ${x.upf?'checked':''} onchange="markFood(${j},this.checked)">${foods[x.i][0]} · ${fmt(x.q)} ${unit(x.i)}</label>`).join('')
+ return {title:'Μικροβίωμα',color,val,msg,sub:'',body:`<div id="gutSummary">${gutSummary(plants,yogurt,fibre,marked,share)}</div>
+ <details><summary>Υπερεπεξεργασμένα τρόφιμα</summary><p>Σημείωσε μόνο όσα αναγνωρίζεις από τα συστατικά τους. Η συσκευασία από μόνη της δεν αρκεί. Αν δεν ξέρεις, άφησε το κουτάκι κενό.</p>${flags}</details>
+ <details><summary>Πώς βγαίνει το χρώμα;</summary><p>Μετράμε ένα βήμα για την πρώτη φυτική τροφή, ένα για τρία διαφορετικά είδη, ένα για 10 g ινών και ένα για 50 g απλού γιαουρτιού. Για κάθε φυτό μετρά τουλάχιστον το ¼ μιας τυπικής μερίδας. Σύνθετα φαγητά δεν αναλύονται σε υλικά.</p><p>Στη διάρκεια της ημέρας το πρώτο βήμα δίνει πράσινο. Στο κλείσιμο χρειάζονται δύο, αλλιώς εμφανίζεται πορτοκαλί. Αν τα σημειωμένα υπερεπεξεργασμένα δίνουν τουλάχιστον 25% της καταγεγραμμένης ενέργειας, η ένδειξη γίνεται πορτοκαλί και από 50% κόκκινη μόνο στο κλείσιμο.</p><p>Δοκιμαστικοί κανόνες για συζήτηση στην τάξη. Δεν μετρούν το μικροβίωμα ή τη μεταβολή του.</p></details>`}
+}
+function gutSummary(plants,yogurt,fibre,marked,share){
+ return `<p>Επιλογές της ημέρας</p><p>${plants.length?plants.map(i=>foods[i][0]).join(' · '):'Δεν καταγράφηκε ακόμη ξεχωριστή φυτική μερίδα.'}</p><p>${yogurt?'✓ Απλό γιαούρτι<br>':''}Φυτικές ίνες ≈ ${fmt(fibre)} g</p><p>${marked.length?'Υπερεπεξεργασμένα που σημείωσες · '+fmt(100*share)+'% της ενέργειας':'Δεν έχεις σημειώσει υπερεπεξεργασμένα.'}</p>`
+}
+function markFood(i,checked){
+ const d=day();d.list[i].upf=checked;save();results()
+ $('readout').className='stat '+popInfo[8].color;$('readout').firstElementChild.textContent=popInfo[8].status;const fragment=document.createElement('div');fragment.innerHTML=gut(d).body
+ $('gutSummary').innerHTML=fragment.firstElementChild.innerHTML
+}
+const popInfo=[]
+function tile(id,title,u,val,goal,color,status,detail){
+ const text=goal==null?'':(id===6?'έως ':'από ')+goal
+ popInfo[id]={status,detail,color}
+ return `<button type="button" class="stat ${color}" onclick="explain(${id})" aria-label="${title}, ${val} ${text} ${u}. ${status}. Λεπτομέρειες"><span class="what">${title}</span><span class="measure">${u}</span><span class="pair"><b>${val}</b> ${text}</span></button>`
+}
+function bonus(d){
+ const a=nutrients(d),b=gut(d),has=!!+data.profile.sex
+ return tile(7,a.title,'Δείκτες',has?a.val.split(' ')[0]:'—',has?5:null,a.color,a.msg,a.sub)+tile(8,b.title,'Βήματα',b.val.split(' ')[0],4,b.color,b.msg,'Επιλογές της ημέρας')
+}
+function examples(i){
+ const list=[[[3,35],[9,200],[11,150]],[[12,100],[6,200],[9,200]],[[3,35],[29,40],[28,120]],[[8,14],[27,25],[15,75]],[[6,150],[10,170],[29,40]],[[7,100],[9,200],[13,50],[27,30]],[[23,10],[8,10],[9,140]]][i]
+ return list.map(([k,q])=>`<div class="row item"><span>${foods[k][0]} · ${q} g</span><b style="white-space:nowrap">≈ ${fmt((i===2?Math.max(0,foods[k][5]-foods[k][7]):foods[k][i+3])*q/100)} ${i===0?'kcal':i===5?'mg':'g'}</b></div>`).join('')
+}
+function explain(i){
+ const d=day(),el=$('learn')
+ const notes=[
+ ['Ενέργεια','Το σώμα χρειάζεται ενέργεια ακόμη και στον ύπνο.'],
+ ['Πρωτεΐνη','Συμβάλλει στην κατασκευή και συντήρηση των ιστών.'],
+ ['Υδατάνθρακες','Δίνουν ενέργεια για καθημερινές δραστηριότητες.'],
+ ['Λιπαρά','Παρέχουν ενέργεια και βοηθούν στην απορρόφηση ορισμένων βιταμινών.'],
+ ['Φυτικές ίνες','Βοηθούν τη λειτουργία του εντέρου.'],
+ ['Ασβέστιο','Συμβάλλει στη διατήρηση οστών και δοντιών.'],
+ ['Κορεσμένα','Είναι μέρος των συνολικών λιπαρών. Η ενδεικτική ποσότητα μέχρι το κλείσιμο είναι το 10% της εκτιμώμενης ημερήσιας δαπάνης διά 9 kcal ανά γραμμάριο. Στο κλείσιμο συγκρίνουμε με το 10% της πραγματικής καταγραφής.']]
+ let title,body
+ if(i<7){let [t,desc]=notes[i];title=t;body=`<p>${desc}</p><h3>Από όσα κατέγραψες</h3>${sources(d.list,id=>i===2?Math.max(0,foods[id][5]-foods[id][7]):foods[id][i+3],i===0?'kcal':i===5?'mg':'g')}<h3>Ενδεικτικές ποσότητες ανά τρόφιμο</h3>${examples(i)}`}
+ else ({title,body}=i===7?nutrients(d):gut(d))
+ el.innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="Κλείσιμο" style="flex:0 0 46px" onclick="$('learn').close()">×</button></div><div class="stat ${popInfo[i].color}" id="readout"><b>${popInfo[i].status}</b><small>${popInfo[i].detail}</small></div>${body}<button class="primary" onclick="$('learn').close()">Επιστροφή</button>`
+ el.showModal();el.scrollTop=0
+}
+
+function signal(val,low,high,done){
+ if(val==null||!Number.isFinite(val))return ['pending','Χωρίς σύγκριση']
+ if(val>=low&&val<=high)return ['green',high===Infinity?'Καλύφθηκε':'Εντός εύρους']
+ const below=val<low
+ if(!done&&below)return ['pending','Σε εξέλιξη']
+ const big=below?val<low*.75:val>high*1.25
+ return [big?'red':'amber',(big?'Πολύ ':'Λίγο ')+(below?'κάτω':'πάνω')]
+}
+const aims=['Διατήρηση','Απώλεια','Αύξηση']
+function goalOn(k){
+ const key=Object.keys(data.goals||{}).filter(x=>x<=k).sort().pop()
+ return key?+data.goals[key]:0
+}
+function intake(p,d,k=date,preview=false){
+ const v=estimate(p,d),a=preview?+p.aim||0:goalOn(k),total=v?.total
+ const bmi=p.weight/(p.height/100)**2
+ let why=''
+ if(a&&!+p.age)why="Συμπλήρωσε την ηλικία σου.";else if(a&&(+p.age<20||+p.age>78))why='Η ηλικία είναι εκτός του εύρους της δοκιμής.'
+ else if(a===1&&bmi<18.5)why='Δεν προτείνεται μείωση για χαμηλό ΔΜΣ.'
+ else if(a===1&&total&&total*.9<1500)why='Η δοκιμή δεν δίνει μειωμένο στόχο κάτω από 1.500 kcal.'
+ const shift=(!why&&total)?[0,-1,1][a]*Math.min(300,total*.1):0
+ return {target:total?Math.round(total+shift):null,why,label:aims[why?0:a],total}
+}
+function dailyRefs(d,p,k=date){
+ const l=d.list, v=Array.from({length:7},(_,j)=>sum(l,j+3)), kcal=v[0],plan=intake(p,d,k),t=plan.target
+ const protein=+p.weight>0?.83*p.weight:null,ca=+p.age>=18?(+p.age<25?1000:950):null
+ const pc=(x,f)=>kcal>0?100*x*f/kcal:null
+ const carbs=pc(Math.max(0,v[2]-v[4]),4),fat=pc(v[3],9),sat=pc(v[6],9)
+ const rows=[
+ [t?kcal:null,.9*t,1.1*t,t?plan.label+' · στόχος ≈ '+t+' kcal · δαπάνη ≈ '+Math.round(plan.total)+' kcal':'Χρειάζεται προφίλ'],
+ [protein?v[1]:null,protein,Infinity,protein?'Αναφορά '+fmt(protein)+' g':'Χρειάζεται βάρος'],
+ [carbs,45,60,'45–60% ενέργειας'],
+ [fat,20,35,'20–35% ενέργειας'],
+ [v[4],25,Infinity,'Αναφορά 25 g'],
+ [ca?v[5]:null,ca,2500,ca?'Αναφορά '+ca+' mg':'Χρειάζεται ηλικία'],
+ [sat,0,10,'Έως 10% ενέργειας']]
+ return {l,v,kcal,t,protein,ca,rows}
+}
+function nutrition(d,p,labels){
+ const {l,v,kcal,t,protein,ca,rows}=dailyRefs(d,p)
+ return rows.map(([n,lo,hi,ref],j)=>{
+ const ratio=[2,3,6].includes(j)
+ let [c,msg]=signal(n,lo,hi,d.done)
+ let info=ratio&&n!=null?fmt(n)+'% · '+ref:ref
+ if(!d.done&&j===0&&n!=null&&n<=hi){c='pending';msg='Σε εξέλιξη'}
+ if(!d.done&&ratio){
+   const grams=t?hi*t/100/(j===2?4:9):null
+   const mass=j===2?Math.max(0,v[2]-v[4]):v[j]
+   c='pending';msg='Σε εξέλιξη';info=''
+   if(grams&&mass>grams&&n>hi){
+    c=mass>grams*1.25&&n>hi*1.25?'red':'amber'
+    msg=c==='red'?'Πολύ πάνω':'Λίγο πάνω'
+   }
+   if(j===6&&grams)info='Αναφορά ≈ '+fmt(grams)+' g'
+ } if(j===5&&ca&&n>=ca&&n<=hi)msg='Καλύφθηκε'
+ if(j===5&&ca&&n>hi){c='red';msg='Πάνω από 2.500 mg'}
+
+ const amount=j===2?Math.max(0,v[2]-v[4]):v[j]
+ const goal=[t,protein,t?t*.525/4:null,t?t*.275/9:null,25,ca,t?t*.10/9:null][j]
+ const u=j===0?'Θερμίδες':j===5?'mg':'g'
+ const detailUnit=j===0?'kcal':u
+ const refNum=goal==null?null:([1,6].includes(j)?fmt(goal):Math.round(goal))
+ const val=l.every(x=>x.w)&&j!==0||j===6?fmt(amount):Math.round(amount)
+ const note=j===2?'Χωρίς τις ίνες. Ενδεικτικό μέσο του εύρους 45–60% του στόχου πρόσληψης.':j===3?'Ενδεικτικό μέσο του εύρους 20–35% του στόχου πρόσληψης.':j===6?'Το «έως» δείχνει ανώτατη αναφορά, όχι στόχο.':''
+ const detail='≈ '+fmt(amount)+' '+detailUnit+(ratio&&n!=null?' · '+fmt(n)+'% της ενέργειας που κατέγραψες':'')+'<br>'+ref+' '+note+(goal==null?'<br>Συμπλήρωσε το προφίλ για την ημερήσια αναφορά.':'')
+ return tile(j,labels[j],u,val,refNum,c,msg,detail)
+ }).join('')
+}
+const legend=`<details class="guide"><summary>Πώς διαβάζω τα χρώματα;</summary>
+<p>Πράσινο σημαίνει κάλυψη της αναφοράς ή τιμή εντός εύρους. Πορτοκαλί σημαίνει μικρότερη απόκλιση και κόκκινο μεγάλη. Το γκρι δείχνει ότι η καταγραφή συνεχίζεται ή ότι λείπουν στοιχεία. Δες τους ειδικούς κανόνες πατώντας στα δύο τελευταία κουτάκια.</p>
+<p>Μέχρι να ολοκληρώσεις την ημέρα, φαίνονται οι αναφορές που κάλυψες σε πρωτεΐνη, ίνες και ασβέστιο. Η πρόωρη ειδοποίηση για κορεσμένα, λιπαρά και υδατάνθρακες απαιτεί υπέρβαση και του ποσοστού και της αντίστοιχης ποσότητας με βάση τη δαπάνη ημέρας. Χωρίς εκτίμηση δαπάνης περιμένουμε το κλείσιμο. Στο κλείσιμο μετρά το ποσοστό της ενέργειας που καταγράφηκε πραγματικά.</p>
+<p>Για υγιείς ενήλικες. Ενδεικτικές αναφορές EFSA, πρωτεΐνη 0,83 g/kg, ίνες 25 g και ασβέστιο 1.000 mg στα 18–24 έτη ή 950 mg από τα 25. Η κάλυψη δεν σημαίνει ότι περισσότερο είναι καλύτερο. Για το ασβέστιο επισημαίνεται χωριστά υπέρβαση των 2.500 mg.</p>
+<p>Τα ποσοστά αφορούν την ενέργεια των καταγεγραμμένων τροφίμων. Για τους υδατάνθρακες αφαιρούμε κατά προσέγγιση τις ίνες από τους συνολικούς υδατάνθρακες. Για τα κορεσμένα χρησιμοποιούμε την αναφορά του ΠΟΥ.</p>
+<p>Κανόνες της δοκιμής για τα χρώματα, χωρίς διαγνωστική σημασία. Η ενέργεια συγκρίνεται με τον στόχο πρόσληψης της ημέρας (±10%). Απόκλιση πάνω από 25% από το κοντινότερο όριο εμφανίζεται κόκκινη. Μία ημέρα δεν αρκεί για συμπέρασμα σχετικά με τη διατροφή σου.</p></details>`
+
+function results(){
+ const d=day(),l=d.list,g=new Set(l.map(x=>foods[x.i][10]))
+ $('list').innerHTML=l.map((x,i)=>`<div class="row item"><div style="flex:1">${foods[x.i][0]}<br><small>${x.w?'':x.desc+' · ≈ '}${fmt(x.q)} ${unit(x.i)}</small></div><button aria-label="Διόρθωση ${foods[x.i][0]}" onclick="editor(${i})">✎</button><button aria-label="Αφαίρεση ${foods[x.i][0]}" onclick="removeItem(${i})">×</button></div>`).join('')||'<p class="hint">Πρόσθεσε ό,τι έφαγες ή ήπιες, με τη σειρά που θέλεις.</p>'
+ const labels=['Ενέργεια','Πρωτεΐνη','Υδατάνθρακες','Λιπαρά','Φυτικές ίνες','Ασβέστιο','Κορεσμένα']
+ movesView(d);const stats=nutrition(d,data.profile,labels)
+ $('result').innerHTML=`<section class="box"><h2>${d.done?'Η εικόνα της ημέρας':'Ημέρα μέχρι τώρα'}</h2>${l.length?`<div class="stats tiles">${stats}${bonus(d)}</div><details class="guide"><summary>Στόχος, δαπάνη και χρώματα</summary>${energy(data.profile,d,"Δαπάνη ημέρας · kcal")}${legend}<small>Οι τιμές είναι ενδεικτικές. Οι μερίδες χωρίς ζύγισμα υπολογίζονται κατά προσέγγιση.</small></details><button class="primary" onclick="day().done=!day().done;save();results()">${d.done?'✓ Πλήρης ημέρα · Αναίρεση':'Ολοκλήρωσα τη σημερινή ημέρα'}</button>`:'<p class="hint">Εδώ θα βλέπεις τη σύνοψη μετά την πρώτη καταγραφή τροφίμου.</p>'+energy(data.profile,d,'Δαπάνη ημέρας · kcal')}</section>`
+}
+function historyView(){track('history');view.innerHTML=topbar('Ημερολόγιο')+'<button class="newDay" onclick="date=today();journal()">＋ Σήμερα</button> <button class="trendLink" onclick="weeks()">Τάσεις →</button><div class="box">'+(Object.keys(data.days).sort().reverse().map(k=>`<button class="dayrow" onclick="date='${k}';journal()"><span>${k.split('-').reverse().join('/')}</span><small>${data.days[k].list.length} τρόφιμα · ${minutes(data.days[k])}′ κίνηση · ${data.days[k].done?'Πλήρης':'Σε εξέλιξη'}</small></button>`).join('')||'Εδώ θα εμφανιστούν οι ημέρες που κατέγραψες.')+'</div>';scrollTo(0,0)}
+function weeks(span=7){track('weeks',span);
+ const start=new Date(),end=new Date(start)
+ start.setDate(start.getDate()-span+1)
+ const from=iso(start),to=iso(end),min=Math.floor(span/2)+1
+ const days=Object.entries(data.days).filter(([k,d])=>k>=from&&k<=to&&d.done&&d.list.length&&sum(d.list,3)>0).map(([k,d])=>dailyRefs(d,data.profile,k).rows)
+ const n=days.length,short=d=>d.toLocaleDateString('el-GR',{day:'numeric',month:'short'})
+ let message=''
+ if(n<min){
+  message='<p>Για να φανεί μια τάση, χρειάζονται τουλάχιστον <b>'+min+' πλήρεις ημέρες</b> σε αυτό το διάστημα.</p><button class="primary" onclick="date=today();journal()">Άνοιξε τη σημερινή μέρα</button>'
+ }else{
+  const names=['θερμίδες σε σχέση με τον στόχο','πρωτεΐνη','υδατάνθρακες','λιπαρά','φυτικές ίνες','ασβέστιο','κορεσμένα λιπαρά']
+  const high=[],low=[],ok=[],missing=[]
+  names.forEach((name,j)=>{
+   const vals=days.map(r=>r[j]).filter(([x,l,h])=>Number.isFinite(x)&&Number.isFinite(l)&&h>=l)
+   if(vals.length!==n){missing.push(name);return}
+   const above=vals.filter(([x,l,h])=>x>h).length,below=vals.filter(([x,l])=>x<l).length
+   if(above>n/2)high.push(name)
+   else if(below>n/2)low.push(name)
+   else if(n-above-below>n/2)ok.push(name)
+  })
+  const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' και '+a.at(-1)
+  const line=(a,title,style)=>a.length?'<div class="trendline '+style+'"><b>'+title+'</b>'+list(a)+'</div>':''
+  message='<h3>Τις περισσότερες μέρες που κατέγραψες</h3>'+line(high,'Αυξημένη πρόσληψη','over')+line(low,'Χαμηλή πρόσληψη','under')+line(ok,'Εντός αναφοράς','good')
+  if(!high.length&&!low.length&&!ok.length)message='<p>Οι καταγραφές διαφέρουν αρκετά από μέρα σε μέρα. Δεν φαίνεται σταθερή τάση.</p>'
+  if(missing.length)message+='<small>Χωρίς σύγκριση για '+list(missing)+'. Έλεγξε το προφίλ και τις ώρες δραστηριότητας.</small>'
+ }
+ view.innerHTML=topbar('Τάσεις')+'<div class="period">'+[7,30].map(x=>'<button aria-pressed="'+(x===span)+'" onclick="weeks('+x+')">'+x+' ημέρες</button>').join('')+'</div><section class="box" aria-live="polite"><small>'+short(start)+' – '+short(end)+' · '+n+' από '+span+' πλήρεις ημέρες</small>'+message+'</section>'
+ scrollTo(0,0)
+}
+
+const types=[['Περπάτημα · μέτριος ρυθμός',3.8],['Γρήγορο περπάτημα',4.8],['Ποδήλατο · 16–19 km/h',6.8],['Βάρη · μέτρια προσπάθεια',3.5],['Άλλη δραστηριότητα · ενεργές kcal',0],['Τζόγκινγκ',7.5],['Τρέξιμο · περίπου 8 km/h',8.5],['Κολύμπι αναψυχής',6],['Χορός · παραδοσιακός, μέτριος ρυθμός',5],['Οικιακές δουλειές',3.3],['Ελαφριά αγροτική εργασία',2.0],['Έντονη αγροτική εργασία',7.8]]
+const acts=d=>d.moves||[],minutes=d=>acts(d).reduce((s,a)=>s+a.min,0)
+const sleepHours=p=>Number(p.sleep??(24-Number(p.awake??16)))
+const extra=(a,p)=>!a.extra?0:a.type===4?a.kcal:p.weight?(types[a.type][1]-1.3)*Number(p.weight)*a.min/60:null
+const habits=[['sleep','Ώρες ύπνου',12,.5,8],['hours','Ώρες εργασίας',16,.5,0],['work','Σωματική ένταση εργασίας',5,1,0],['stand','Ώρες όρθιος, μαζί με περπάτημα',20,.5,3],['steps','Βήματα χωρίς άσκηση',20000,100,4000]]
+const workNames=['Χωρίς εργασία','Καθιστική','Ελαφριά','Μέτρια','Απαιτητική','Βαριά']
+function budget(p,d={}){
+ const q={...p,...d.routine},[sleep,hours,work,stand,steps]=habits.map(([k,t,b,s,a])=>Number(q[k]??a))
+ const walk=steps/6000,up=Math.max(stand,walk),free=24-sleep-up
+ const effort=hours*[0,0,.15,.45,.9,1.5][work]
+ const mins=acts(d).filter(a=>a.extra).reduce((s,a)=>s+a.min,0)
+ let error=''
+ if(free<0||hours>24-sleep)error='Οι ώρες ξεπερνούν το 24ωρο. Έλεγξε ύπνο, εργασία και ορθοστασία.'
+ else if((hours>0)!=(work>0))error='Δήλωσε μαζί ώρες και ένταση εργασίας ή άφησε και τα δύο στο 0.'
+ else if(mins>Math.round(60*(24-sleep-Math.max(hours,up))))error='Δεν χωράει η πρόσθετη άσκηση. Έλεγξε τις ώρες της ημέρας.'
+ return {error,walk,up,stand,free,pal:(sleep+1.5*free+1.8*(up-walk)+3.6*walk+effort)/24}
+}
+function estimate(p,d){
+ if(!+p.sex||+p.age<18||!+p.height||!+p.weight)return null
+ const rest=10*p.weight+6.25*p.height-5*p.age+(+p.sex===2?5:-161)
+ if(rest<=0)return null
+ const b=budget(p,d),base=b.error?null:rest*b.pal
+ const delta=acts(d).reduce((s,a)=>s+extra(a,p),0)
+ return {rest,base,delta,total:base===null?null:base+delta}
+}
+function energy(p,d,caption,usual=false){
+ const v=estimate(p,d),b=budget(p,d),plan=intake(p,d,date,usual)
+ const line=(name,value)=>`<div class="eline"><span>${name}</span><b>${value==null?'—':'≈ '+Math.round(value)}</b></div>`
+ return `<div class="energy"><b>${caption}</b>${usual?line('Μεταβολισμός ηρεμίας (BMR)',v?.rest):''}${line((d.routine?'Δαπάνη ημέρας':'Συνήθης ημερήσια δαπάνη')+' χωρίς οργανωμένη άσκηση',v?.base)}${usual?'':line('Πρόσθετη δραστηριότητα',v?.delta)+line('Συνολική δαπάνη (TDEE)',v?.total)}${line('Στόχος πρόσληψης · '+plan.label,plan.target)}${plan.why?'<small>'+plan.why+' Εμφανίζεται η διατήρηση.</small>':''}<small>${b.error||(!v?'Συμπλήρωσε φύλο, ηλικία, ύψος και βάρος στο προφίλ.':usual?'Η προπόνηση προστίθεται στο ημερολόγιο.':'Εκτίμηση για όλο το 24ωρο.')}</small></div>`
+}
+function profileFields(){return Object.fromEntries([...$('prof').querySelectorAll('input,select')].map(x=>[x.id,x.value]))}
+let special=false
+function refresh(){
+ const fields=profileFields(),p=special?data.profile:fields,d=special?{...day(),routine:fields}:{},b=budget(p,d)
+ if(!special){
+ const plan=intake(p,d,date,true)
+ $('aimInfo').textContent=(plan.why||[ 'Η πρόσληψη αντιστοιχεί στην εκτιμώμενη δαπάνη.', 'Έως 10% λιγότερες θερμίδες.', 'Έως 10% περισσότερες θερμίδες.'][+p.aim])+(plan.target?' Στόχος χωρίς άσκηση ≈ '+plan.target+' kcal.':'')+(+p.aim?' Εκπαιδευτική εκτίμηση για 20–78 ετών. Δεν ισχύει σε εγκυμοσύνη, θηλασμό ή διατροφικές διαταραχές.':'')
+ }
+ $('workName').textContent=workNames[+fields.work]
+ $('estimate').innerHTML=energy(p,d,special?'Η συγκεκριμένη ημέρα · kcal':'Συνηθισμένη ημέρα · kcal',!special)
+ $('walkInfo').textContent=b.error||('Περπάτημα περίπου '+Math.round(b.walk*60)+' λεπτά, μέσα στις '+fmt(b.up)+' ώρες όρθιος.'+(b.up>b.stand?' Αυξήσαμε τον χρόνο όρθιος ώστε να χωρέσουν τα βήματα.':''))
+}
+function profile(single=false){track(single?'routine':'profile');
+ special=single
+ let p={...data.profile,...(single?day().routine:{} )};if(p.awake!=null&&p.sleep==null)p.sleep=24-p.awake
+ if(p.hours==null&&+p.work)p.hours=8
+ view.innerHTML=`<nav><button onclick="previousPage()">← Πίσω</button><h2>${single?date.split('-').reverse().join('/'):'Το προφίλ μου'}</h2></nav><form class="box" id="prof">
+ ${single?'<h2>Αλλαγή μόνο για αυτή την ημέρα</h2>':`<p>Εκτίμηση για ενήλικες</p><label for="sex">Φύλο</label><select id="sex">${options(['Επιλογή','Γυναίκα','Άνδρας'],p.sex||0)}</select>${[['age','Ηλικία',18,120],['height','Ύψος (cm)',50,260],['weight','Βάρος (kg)',20,500]].map(([k,t,a,b])=>`<label for="${k}">${t}</label><input id="${k}" type="number" step="${k=='age'?1:0.1}" min="${a}" max="${b}" value="${p[k]||''}">`).join('')}`}
+ ${single?'':`<div class="goalPanel"><label for="aim">Ο στόχος μου</label><select id="aim">${options(['Θέλω να διατηρήσω το βάρος μου','Θέλω να αδυνατίσω','Θέλω να αυξήσω το βάρος μου'],p.aim||0)}</select><small id="aimInfo" aria-live="polite"></small></div>`}
+ <p class="hint">Χρησιμοποίησε − και + ή ξεκλείδωσε τη μπάρα με «Ρύθμιση». Άφησε έξω τα βήματα της προπόνησης.</p>
+ ${habits.map(([k,t,b,s,a])=>`<label for="${k}">${t} · <output>${p[k]??a}</output></label><div class="adjust"><button type="button" aria-label="Μείωση · ${t}" onclick="adjustValue('${k}',-1)">−</button><input disabled id="${k}" type="range" min="0" max="${b}" step="${s}" value="${p[k]??a}" oninput="showValue(this)" onchange="lockRanges()"><button type="button" aria-label="Αύξηση · ${t}" onclick="adjustValue('${k}',1)">+</button></div><button style="width:100%;min-height:44px;padding:6px;font-size:14px" type="button" aria-pressed="false" onclick="toggleRange('${k}')">Ρύθμιση</button>${k==='work'?'<p><b id="workName"></b></p><small>Μέτρα μόνο την πρόσθετη προσπάθεια, π.χ. μεταφορά φορτίων. Τα βήματα και η ορθοστασία μετρούν χωριστά.</small>':''}`).join('')}
+ <p id="walkInfo" class="hint"></p><div id="estimate" aria-live="polite"></div>
+ <details><summary>Πώς υπολογίζεται;</summary><p>Ο στόχος ισχύει από σήμερα. Για απώλεια ή αύξηση εφαρμόζουμε αντίστοιχα ×0,90 ή ×1,10 στη συνολική δαπάνη, με μέγιστη διαφορά 300 kcal. Οι τιμές είναι επιλογές της δοκιμής. Η αλλαγή στόχου δεν αλλάζει τις καύσεις.</p><p>Δοκιμαστικό μοντέλο, χωρίς εξατομικευμένη μέτρηση. Η Mifflin–St Jeor εκτιμά τον μεταβολισμό ηρεμίας ως προσέγγιση του βασικού μεταβολισμού. Μελετήθηκε στις ηλικίες 19–78.</p><p>Μοιράζουμε 24 ώρες σε ύπνο, καθιστική καθημερινότητα, ορθοστασία χωρίς βήματα και περπάτημα (περίπου 100 βήματα/λεπτό). Πολλαπλασιάζουμε την ωριαία δαπάνη ηρεμίας αντίστοιχα με 1, 1,5, 1,8 και 3,6. Η εργασία προσθέτει μόνο προσπάθεια ανά ώρα (0, 0, 0,15, 0,45, 0,9 ή 1,5 επιπλέον μονάδες). Οι συντελεστές είναι παραδοχές της δοκιμής. Η εργασία μπορεί να συμπίπτει με τον χρόνο όρθιος.</p><p>Στο ημερολόγιο, πρόσθετη άσκηση αντί καθιστικού χρόνου υπολογίζεται ως (MET − 1,3) × κιλά × ώρες ή με τις ενεργές kcal του ρολογιού.</p></details>
+ <button class="primary">Αποθήκευση${single?' για αυτή την ημέρα':''}</button><p id="msg" role="status"></p></form>
+ ${single?'<button onclick="resetRoutine()">Επιστροφή στις συνήθειες του προφίλ</button>':'<details class="privacy"><summary>Προσωπικά δεδομένα</summary><p>Το προφίλ και το ημερολόγιο αποθηκεύονται σε αυτή τη συσκευή. Η ενημέρωση της εφαρμογής δεν απαιτεί διαγραφή.</p><button id="erase">Διαγραφή προσωπικών δεδομένων</button></details>'}`
+ if(!single)$('erase').onclick=()=>{
+ if(!confirm('Θα διαγραφούν το προφίλ, οι στόχοι και όλες οι ημέρες με τα τρόφιμα και τις δραστηριότητές σου. Συνέχεια;'))return
+ if(!confirm('Οριστική διαγραφή όλων των προσωπικών δεδομένων της εφαρμογής; Η ενέργεια δεν αναιρείται.'))return
+ try{localStorage.removeItem(key)}catch{alert('Δεν ήταν δυνατή η διαγραφή από τη συσκευή.');return}
+ data={days:{},profile:{}};previousPage()
+ }
+ $('prof').oninput=refresh;$('prof').onchange=refresh;refresh()
+ $('prof').onsubmit=e=>{
+ e.preventDefault();const f=profileFields(),d=day(),b=single?budget(data.profile,{...d,routine:f}):budget(f)
+ if(b.error){$('msg').textContent=b.error;return}
+ if(single){d.routine=f;data.days[date]=d }else {
+ const plan=intake(f,{},date,true)
+ if(+f.aim&&(!plan.target||plan.why)){$('msg').textContent=plan.why||'Συμπλήρωσε όλα τα στοιχεία του προφίλ για αλλαγή βάρους.';return}
+ data.goals=data.goals||{};data.goals[today()]=+f.aim;data.profile=f
+ }
+ save();previousPage()
+ }
+ scrollTo(0,0)
+}
+function resetRoutine(){let d=day();delete d.routine;if(!d.list.length&&!acts(d).length&&!d.routine)delete data.days[date];save();previousPage()}
+let moving=-1
+function openMove(i=-1){
+ moving=i
+ const a=acts(day())[i]
+ $('move').innerHTML=`<form onsubmit="storeMove(event)"><h2>${a?'Διόρθωση':'Προσθήκη'} δραστηριότητας</h2>
+ <label for="kind">Δραστηριότητα</label><select id="kind" onchange="changeKind()">${[0,1,5,6,2,7,3,8,9,10,11,4].map(k=>`<option value=${k} ${k===(a?.type??0)?'selected':''}>${types[k][0]}</option>`).join('')}</select>
+ <label for="mins">Διάρκεια σε λεπτά</label><input id="mins" type="number" step="1" min="1" max="1440" required value="${a?.min??30}">
+ <div id="manual"><label for="cal">Ενεργές kcal από ρολόι</label><input id="cal" type="number" min="1" step="any" value="${a?.kcal||''}"><small>Μόνο οι επιπλέον θερμίδες αυτής της δραστηριότητας.</small></div>
+ <small>Πρόσθεσε μόνο κίνηση που δεν έχει ήδη μετρηθεί στη ρουτίνα. Μην περάσεις την ίδια άσκηση και από το ρολόι.</small>
+ ${a&&!a.extra?'<label class="check"><input type="checkbox" id="extra"> Μετατροπή αυτής της παλιάς εγγραφής σε πρόσθετη δραστηριότητα</label>':''}<p role="alert" id="err"></p>
+ <button class="primary">Αποθήκευση</button><button type="button" style="width:100%" onclick="$('move').close()">Ακύρωση</button></form>`
+ changeKind();$('move').showModal()
+}
+function changeKind(){$('manual').hidden=$('cal').disabled=+$('kind').value!==4;$('cal').required=!$('cal').disabled}
+function storeMove(e){
+ e.preventDefault()
+ const d=day(),arr=[...acts(d)],a={type:+$('kind').value,min:+$('mins').value,extra:$('extra')?.checked??true,kcal:+$('cal').value}
+ arr[moving<0?arr.length:moving]=a
+ const b=budget(data.profile,{...d,moves:arr})
+ if(b.error){$('err').textContent=b.error;return}
+ d.moves=arr;d.done=false;data.days[date]=d;save();$('move').close();results()
+}
+function dropMove(i){let d=day();d.moves.splice(i,1);if(!d.list.length&&!d.moves.length&&!d.routine)delete data.days[date];save();results()}
+function movesView(d){
+ $('moves').innerHTML=acts(d).map((a,i)=>`<div class="row item"><div style="flex:1">${types[a.type][0]}<br><small>${a.min} λεπτά · ${!a.extra?'Συνήθης':extra(a,data.profile)==null?'Χρειάζεται βάρος':'≈ +'+Math.round(extra(a,data.profile))+' kcal'}</small></div><button aria-label="Διόρθωση δραστηριότητας" onclick="openMove(${i})">✎</button><button aria-label="Διαγραφή δραστηριότητας" onclick="dropMove(${i})">×</button></div>`).join('')
+}
+
+function showValue(el){el.parentElement.previousElementSibling.querySelector('output').value=el.value;refresh()}
+function lockRanges(){
+ document.querySelectorAll('#prof input[type=range]').forEach(el=>{
+ el.disabled=true
+ const btn=el.parentElement.nextElementSibling
+ btn.setAttribute('aria-pressed','false');btn.textContent='Ρύθμιση'
+ })
+}
+function toggleRange(id){
+ const el=$(id),open=el.disabled;lockRanges()
+ if(open){
+ el.disabled=false
+ const btn=el.parentElement.nextElementSibling
+ btn.setAttribute('aria-pressed','true');btn.textContent='Κλείδωμα'
+ }
+}
+function adjustValue(id,n){
+ lockRanges();const el=$(id)
+ el.value=Number(el.value)+n*Number(el.step);showValue(el)
+}
+let currentPage=null, restoring=false, useHistory=true
+const positions=new Map()
+function track(page,span=7){
+ if(restoring)return
+ const prev=currentPage
+ const same=prev?.page===page && (page!=='journal'||prev.date===date)
+ const next={diatrofi:1,page,date,span,level:prev?prev.level+(same?0:1):0}
+ if(prev)positions.set(prev.level,scrollY)
+ currentPage=next
+ try{history[!prev||same?'replaceState':'pushState'](next,'')}catch{useHistory=false}
+}
+function previousPage(){
+ if(useHistory&&currentPage?.level>0){history.back();return}
+ if(currentPage?.page==='routine')journal();else home()
+}
+function restorePage(r){
+ currentPage=r;date=r.date;restoring=true
+ try{
+  switch(r.page){
+   case 'profile':profile();break
+   case 'routine':profile(true);break
+   case 'journal':journal();break
+   case 'history':historyView();break
+   case 'weeks':weeks(r.span);break
+   default:home()
+  }
+ }finally{restoring=false}
+ scrollTo(0,positions.get(r.level)||0)
+}
+addEventListener('popstate',e=>{
+ const r=e.state
+ if(!r?.diatrofi)return
+ const modal=document.querySelector('dialog[open]')
+ if(modal&&r.level<currentPage.level){
+  modal.close()
+  try{history.pushState(currentPage,'');return}catch{}
+ }
+ positions.set(currentPage.level,scrollY)
+ restorePage(r)
+})
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+if(history.state?.diatrofi)restorePage(history.state)
+else home()
+</script></html>
