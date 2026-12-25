@@ -67,9 +67,50 @@ dialog{border:none;border-radius:22px;background:#fff8e9;color:inherit;width:min
 #myForm input,#myForm select{width:100%;padding:11px 8px;font-size:16px;margin:4px 0 0}
 #myError{color:#982221;font-weight:700}
 #choices button,#list .item,.item span{overflow-wrap:anywhere}
+#openGuide{font-size:16px;background:transparent;color:#143e37;text-decoration:underline;padding:6px 12px;min-height:44px}
+#userGuide{max-height:86dvh;overflow:auto;overscroll-behavior:contain;width:min(510px,94vw);padding:0 14px 14px;text-align:left;font-size:16px;line-height:1.55}
+.guideHead{position:sticky;top:0;background:#fff8e9;display:flex;align-items:center;justify-content:space-between;padding:14px 0;z-index:2}
+.guideHead h2{margin:0;font-size:23px}
+.guideHead button{background:#146049;color:white;font-size:16px;padding:10px 14px}
+#userGuide details{margin:0 0 8px;padding:0 12px;background:#f3ead9;border-radius:14px}
+#userGuide summary{font-weight:750;padding:13px 0;cursor:pointer}
+#userGuide details[open]{background:#e2f1e3;padding-bottom:5px}
+#userGuide p{margin:0 0 12px}
 </style>
-<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.23</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br><a href="https://github.com/panagiotisgiak-chatgpt/diatrofi#readme" target="_blank" rel="noopener">Βοήθεια ↗</a><br>Τα δεδομένα μένουν στη συσκευή σου.</footer></main>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.24</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
+<dialog id="userGuide" aria-labelledby="guideTitle">
+<div class="guideHead"><button type="button" autofocus onclick="this.closest('dialog').close()">← Πίσω</button><h2 id="guideTitle">Βοήθεια</h2></div>
+<details><summary>Πώς προσθέτω ένα τρόφιμο;</summary>
+<p>Πάτησε <b>Προσθήκη τροφίμου</b>. Γράψε τα πρώτα γράμματα, π.χ. «φακ», και πάτησε στις φακές που θέλεις.</p><p>Διάλεξε ποσότητα και μονάδα, π.χ. 2 μικρές μερίδες ή 250 g. Έλεγξε την ποσότητα και πάτησε <b>Αποθήκευση</b>.</p></details>
+<details><summary>Δεν βρίσκω το τρόφιμό μου</summary>
+<p>Δοκίμασε λιγότερα γράμματα. Αν έχεις την ετικέτα, πάτησε <b>Προσθήκη τροφίμου → ★ Τα δικά μου τρόφιμα → Νέο τρόφιμο</b>.</p>
+<p>Αντίγραψε τις τιμές ανά 100 g ή 100 ml. Χρησιμοποίησε τις kcal. Άφησε κενά τα προαιρετικά πεδία που λείπουν.</p>
+<p>Για κεσεδάκι 200 g γράψε 200 στο «Μία μερίδα». Πάτησε <b>Αποθήκευση &amp; επιλογή</b> και μετά διάλεξε πόσο έφαγες. Πάτησε <b>Αποθήκευση</b> για να μπει στη μέρα σου.</p></details>
+<details><summary>Πώς διορθώνω μια καταγραφή;</summary>
+<p>Στο <b>Ημερολόγιο</b> πάτησε τη μέρα που θέλεις. Πάτησε το μολύβι για αλλαγή ή το × για αφαίρεση.</p><p>Αν αλλάξεις μια ετικέτα στα δικά σου τρόφιμα, οι προηγούμενες καταγραφές κρατούν τις αρχικές τιμές.</p></details>
+<details><summary>Πώς προσθέτω άσκηση;</summary>
+<p>Στην <b>Εικόνα της ημέρας</b> πάτησε <b>Προσθήκη δραστηριότητας</b>. Δήλωσε ως πρόσθετη μόνο την κίνηση που δεν έχεις ήδη μετρήσει στη συνηθισμένη σου μέρα.</p></details>
+<details><summary>Τι σημαίνουν τα χρώματα;</summary>
+<p>🟢 Εντός αναφοράς ή κάλυψη στόχου<br>🟠 Μικρότερη απόκλιση<br>🔴 Μεγαλύτερη απόκλιση<br>⚪ Η μέρα συνεχίζεται ή λείπουν στοιχεία</p>
+<p>Πάτησε ένα κουτάκι για λεπτομέρειες. Η παύλα σημαίνει άγνωστη τιμή. Το ≥ δείχνει ότι το άθροισμα περιλαμβάνει μόνο τις γνωστές τιμές.</p><p>Οι ενδείξεις είναι εκτιμήσεις. Δεν αποτελούν διάγνωση.</p></details>
+<details><summary>Πότε θα δω τις τάσεις μου;</summary>
+<p>Όταν τελειώσεις τις καταγραφές σου, κλείσε τη μέρα. Για να εμφανιστούν οι <b>Τάσεις</b> χρειάζονται 4 ολοκληρωμένες ημέρες στις τελευταίες 7 ή 16 στις τελευταίες 30.</p></details>
+<details><summary>Πώς κρατάω αντίγραφο;</summary>
+<p>Στο <b>Προφίλ</b> πάτησε <b>Εξαγωγή δεδομένων</b>. Φύλαξε το αρχείο σε ιδιωτικό φάκελο στο Google Drive, στο OneDrive ή στο iCloud, ώστε να το έχεις αν χαθεί το κινητό. Περιέχει προσωπικά στοιχεία χωρίς κρυπτογράφηση.</p>
+<p>Στη νέα συσκευή πάτησε <b>Προφίλ → Επαναφορά από αρχείο</b>. Η επαναφορά αντικαθιστά όσα υπάρχουν εκεί. Δεν γίνεται αυτόματος συγχρονισμός.</p></details>
+<details><summary>Πώς διαγράφω τα δεδομένα μου;</summary>
+<p>Κλείσε τις άλλες καρτέλες της Διατροφής. Πήγαινε στο <b>Προφίλ → Προσωπικά δεδομένα → Διαγραφή προσωπικών δεδομένων</b>. Η διαγραφή είναι οριστική.</p><p>Η απεγκατάσταση μπορεί να αφήσει δεδομένα στη συσκευή. Τα αντίγραφα που έχεις αποθηκεύσει διαγράφονται χωριστά.</p></details>
+<details><summary>Πώς γίνεται η εγκατάσταση;</summary>
+<p><b>Android</b> · Στο τέλος του Προφίλ πάτησε «Εγκατάσταση», εφόσον εμφανίζεται. Αν λείπει μέσα από το «Μαθαίνω», δοκίμασε να ανοίξεις τη Διατροφή απευθείας στον browser.</p>
+<p><b>iPhone</b> · Στο Safari πάτησε Κοινή χρήση → Προσθήκη στην οθόνη Αφετηρίας → Προσθήκη.</p>
+<p>Για ενημέρωση πάτησε <b>Έλεγχος για ενημερώσεις</b> στην αρχική οθόνη με σύνδεση στο διαδίκτυο.</p></details>
+</dialog><br>Τα δεδομένα μένουν στη συσκευή σου.</footer></main>
 <script>
+function openGuideDialog(){
+ const guide=document.getElementById('userGuide')
+ guide.querySelectorAll('details').forEach(item=>item.open=false)
+ guide.showModal();guide.scrollTop=0
+}
 let installRequest
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
 let installedHere=false,busyInstalling=false,webFailed=false
@@ -117,7 +158,7 @@ async function checkNew(){
  const reg=await navigator.serviceWorker.getRegistration('./')
  if(!reg)throw Error()
  await reg.update()
- if(version==='0.23'){m.textContent='Έχεις την έκδοση 0.23.';return}
+ if(version==='0.24'){m.textContent='Έχεις την έκδοση 0.24.';return}
  const w=reg.installing||reg.waiting
  if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
  const timer=setTimeout(fail,15000)
