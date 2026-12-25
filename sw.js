@@ -1,6 +1,6 @@
-const VERSION='0.24'
+const VERSION='0.25'
 const prefix='diatrofi-pwa-',cacheName=prefix+VERSION
-const files=['index.html','foods.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png']
+const files=['index.html','foods.js','manifest.webmanifest','icon-192.png','icon-512.png','plate-maskable.png','apple-touch-icon.png']
 const url=x=>new URL(x,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
