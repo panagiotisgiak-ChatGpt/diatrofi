@@ -50,37 +50,45 @@ dialog{border:none;border-radius:22px;background:#fff8e9;color:inherit;width:min
 #prof #aimInfo{display:block;margin:10px 1px 0;color:#fff;font-size:15px;line-height:1.45}
 #aim:focus-visible{outline:3px solid white;outline-offset:2px}
 @media(max-width:370px){#prof .goalPanel{padding:10px;margin-inline:-7px}#prof #aim{font-size:13px;padding-inline:4px}}
-#installApp{display:block;width:100%;margin:1.1rem auto 0;background:#513794;color:white;font-size:17px;font-weight:800;max-width:620px}#installApp[hidden]{display:none}#updateApp{background:#ffdfaa;padding:8px 14px;min-height:44px;font-size:14px}#updateInfo,#offlineNotice{display:block}#helpInstall{background:#fff7e6}#directInstall[hidden]{display:none}#helpInstall button{width:100%;margin-top:8px}#helpInstall p{line-height:1.6}#welcome{text-align:center;background:#fff8e9;color:#183a34}#welcome img{border-radius:20px}#welcome button,.backup button{width:100%;margin:7px 0;font-weight:750}#welcome #later{background:#205b97;color:white}.backup{max-width:620px;margin:18px auto}.backup p{font-size:16px;margin:10px 0}.backup small{display:block;margin-bottom:10px}.backup #restoreData{background:#205b97}#backupFile[hidden]{display:none}#backupMsg{font-weight:bold;overflow-wrap:anywhere}
+#installApp{display:block;width:100%;margin:1.1rem auto 0;background:#513794;color:white;font-size:17px;font-weight:800;max-width:620px}#installApp[hidden]{display:none}#updateApp{background:#ffdfaa;padding:8px 14px;min-height:44px;font-size:14px}#updateInfo,#offlineNotice{display:block}#welcome{text-align:center;background:#fff8e9;color:#183a34}#welcome img{border-radius:20px}#welcome button,.backup button{width:100%;margin:7px 0;font-weight:750}#welcome #later{background:#205b97;color:white}.backup{max-width:620px;margin:18px auto}.backup p{font-size:16px;margin:10px 0}.backup small{display:block;margin-bottom:10px}.backup #restoreData{background:#205b97}#backupFile[hidden]{display:none}#backupMsg{font-weight:bold;overflow-wrap:anywhere}
 </style>
-<dialog id="helpInstall"><h2>Εγκατάσταση</h2><p id="instructions"></p><button hidden id="directInstall" class="primary" onclick="installAppNow()">↓ Εγκατάσταση</button><button id="copyLink" onclick="copyInstallLink()">Αντιγραφή συνδέσμου</button><p id="copyResult" role="status" style="overflow-wrap:anywhere"></p><form method="dialog"><button class="primary">Κλείσιμο</button></form></dialog><dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.21</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br>Τα δεδομένα μένουν στη συσκευή σου.</footer></main>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.22</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br>Τα δεδομένα μένουν στη συσκευή σου.</footer></main>
 <script>
 let installRequest
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
-let installedHere=false
-const publicAppURL='https://panagiotisgiak-chatgpt.github.io/diatrofi/'
+let installedHere=false,busyInstalling=false,webFailed=false
+function canAsk(){return !installedHere && !busyInstalling && (!!installRequest || (!webFailed && typeof navigator.install==='function'))}
 function installLabels(){
- const profileButton=document.getElementById('installApp')
- const native=!!installRequest
- if(profileButton)profileButton.textContent=native?'↓ Εγκατάσταση':installedHere||standalone()?'Εγκατάσταση σε άλλη συσκευή':'Πώς γίνεται η εγκατάσταση;'
- document.getElementById('startInstall').textContent=native?'↓ Εγκατάσταση':'Οδηγίες εγκατάστασης'
- document.getElementById('directInstall').hidden=!native
+ const btn=document.getElementById('installApp')
+ if(btn)btn.hidden=!canAsk()
+ const msg=document.getElementById('installResult')
+ if(msg && canAsk())msg.textContent=''
 }
-async function copyInstallLink(){
- const status=document.getElementById('copyResult')
- try{await navigator.clipboard.writeText(publicAppURL);status.textContent='Αντιγράφηκε!'}catch{status.textContent=publicAppURL}
-}
-addEventListener('beforeinstallprompt',event=>{event.preventDefault();installRequest=event;installLabels()})
-addEventListener('appinstalled',()=>{installedHere=true;installRequest=null;installLabels();document.getElementById('helpInstall').close()})
+addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();installRequest=event;installLabels()
+ if(typeof currentPage!=='undefined' && currentPage?.page==='home')welcome()
+})
+addEventListener('appinstalled',()=>{
+ installedHere=true;installRequest=null;installLabels()
+ document.getElementById('welcome').close()
+ const msg=document.getElementById('installResult')
+ if(msg)msg.textContent='Η εγκατάσταση ολοκληρώθηκε.'
+})
 async function installAppNow(){
- const modal=document.getElementById('helpInstall')
- if(installRequest){
-  const p=installRequest;installRequest=null;modal.close();installLabels()
-  try{await p.prompt();await p.userChoice;return}catch{}
- }
- const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
- document.getElementById('copyResult').textContent=''
- document.getElementById('instructions').textContent=installedHere||standalone()?'Στείλε τον σύνδεσμο στο άλλο κινητό και άνοιξέ τον στο Chrome ή στο Safari.':ios?'Safari → Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας.':/Android/.test(navigator.userAgent)?'Άνοιξε τον σύνδεσμο στο Chrome. Πάτησε ⋮ → Εγκατάσταση και δημιουργία συντόμευσης → Εγκατάσταση. Σε ορισμένα κινητά θα δεις «Προσθήκη στην αρχική οθόνη».':'Άνοιξε τον σύνδεσμο στο Chrome ή στο Edge και αναζήτησε το εικονίδιο εγκατάστασης στη γραμμή διεύθυνσης.'
- modal.showModal()
+ if(!canAsk())return
+ busyInstalling=true
+ const p=installRequest
+ installRequest=null
+ try{
+  if(p){await p.prompt();await p.userChoice}
+  else {await navigator.install();installedHere=true}
+ }catch(e){
+  if(e.name!=='AbortError'){
+   if(!p)webFailed=true
+   const msg=document.getElementById('installResult')
+   if(msg)msg.textContent='Η εγκατάσταση δεν είναι διαθέσιμη αυτή τη στιγμή.'
+  }
+ }finally{busyInstalling=false;installLabels()}
 }
 async function checkNew(){
  const b=document.getElementById('updateApp'),m=document.getElementById('updateInfo')
@@ -93,7 +101,7 @@ async function checkNew(){
  const reg=await navigator.serviceWorker.getRegistration('./')
  if(!reg)throw Error()
  await reg.update()
- if(version==='0.21'){m.textContent='Έχεις την έκδοση 0.21.';return}
+ if(version==='0.22'){m.textContent='Έχεις την έκδοση 0.22.';return}
  const w=reg.installing||reg.waiting
  if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
  const timer=setTimeout(fail,15000)
@@ -446,7 +454,7 @@ function profileFields(){return Object.fromEntries([...$('prof').querySelectorAl
 function welcome(){
  installLabels()
  const seen='diatrofi-install-seen-v1'
- if(standalone())return
+ if(!canAsk()||standalone()||document.querySelector("dialog[open]"))return
  try{if(localStorage.getItem(seen))return}catch{return}
  const modal=$('welcome')
  const dismiss=()=>{try{localStorage.setItem(seen,'1')}catch{};modal.close()}
@@ -557,7 +565,7 @@ function profile(single=false){track(single?'routine':'profile');
  <p id="walkInfo" class="hint"></p><div id="estimate" aria-live="polite"></div>
  <details><summary>Πώς υπολογίζεται;</summary><p>Ο στόχος ισχύει από σήμερα. Για απώλεια ή αύξηση εφαρμόζουμε αντίστοιχα ×0,90 ή ×1,10 στη συνολική δαπάνη, με μέγιστη διαφορά 300 kcal. Οι τιμές είναι επιλογές της δοκιμής. Η αλλαγή στόχου δεν αλλάζει τις καύσεις.</p><p>Δοκιμαστικό μοντέλο, χωρίς εξατομικευμένη μέτρηση. Η Mifflin–St Jeor εκτιμά τον μεταβολισμό ηρεμίας ως προσέγγιση του βασικού μεταβολισμού. Μελετήθηκε στις ηλικίες 19–78.</p><p>Μοιράζουμε 24 ώρες σε ύπνο, καθιστική καθημερινότητα, ορθοστασία χωρίς βήματα και περπάτημα (περίπου 100 βήματα/λεπτό). Πολλαπλασιάζουμε την ωριαία δαπάνη ηρεμίας αντίστοιχα με 1, 1,5, 1,8 και 3,6. Η εργασία προσθέτει μόνο προσπάθεια ανά ώρα (0, 0, 0,15, 0,45, 0,9 ή 1,5 επιπλέον μονάδες). Οι συντελεστές είναι παραδοχές της δοκιμής. Η εργασία μπορεί να συμπίπτει με τον χρόνο όρθιος.</p><p>Στο ημερολόγιο, πρόσθετη άσκηση αντί καθιστικού χρόνου υπολογίζεται ως (MET − 1,3) × κιλά × ώρες ή με τις ενεργές kcal του ρολογιού.</p></details>
  <button class="primary">Αποθήκευση${single?' για αυτή την ημέρα':''}</button><p id="msg" role="status"></p></form>
- ${single?'<button onclick="resetRoutine()">Επιστροφή στις συνήθειες του προφίλ</button>':backupPanel+'<details class="privacy"><summary>Προσωπικά δεδομένα</summary><p>Το προφίλ και το ημερολόγιο αποθηκεύονται σε αυτή τη συσκευή. Η ενημέρωση της εφαρμογής δεν απαιτεί διαγραφή.</p><button id="erase">Διαγραφή προσωπικών δεδομένων</button></details><button type="button" id="installApp" onclick="installAppNow()">↓ Εγκατάσταση</button>'}`
+ ${single?'<button onclick="resetRoutine()">Επιστροφή στις συνήθειες του προφίλ</button>':backupPanel+'<details class="privacy"><summary>Προσωπικά δεδομένα</summary><p>Το προφίλ και το ημερολόγιο αποθηκεύονται σε αυτή τη συσκευή. Η ενημέρωση της εφαρμογής δεν απαιτεί διαγραφή.</p><button id="erase">Διαγραφή προσωπικών δεδομένων</button></details><button type="button" id="installApp" hidden onclick="installAppNow()">↓ Εγκατάσταση</button><div id="installResult" role="status"></div>'}`
  installLabels()
  if(!single)$('erase').onclick=()=>{
  if(!confirm('Θα διαγραφούν το προφίλ, οι στόχοι και όλες οι ημέρες με τα τρόφιμα και τις δραστηριότητές σου. Συνέχεια;'))return
