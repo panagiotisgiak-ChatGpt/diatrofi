@@ -50,8 +50,9 @@ dialog{border:none;border-radius:22px;background:#fff8e9;color:inherit;width:min
 #prof #aimInfo{display:block;margin:10px 1px 0;color:#fff;font-size:15px;line-height:1.45}
 #aim:focus-visible{outline:3px solid white;outline-offset:2px}
 @media(max-width:370px){#prof .goalPanel{padding:10px;margin-inline:-7px}#prof #aim{font-size:13px;padding-inline:4px}}
-#installApp{display:block;width:100%;margin:1.1rem auto 0;background:#513794;color:white;font-size:17px;font-weight:800;max-width:620px}#installApp[hidden]{display:none}#updateApp{background:#ffdfaa;padding:8px 14px;min-height:44px;font-size:14px}#updateInfo,#offlineNotice{display:block}#helpInstall{background:#fff7e6}#helpInstall p{line-height:1.6}</style>
-<main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.18</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br>Τα δεδομένα μένουν στη συσκευή σου.</footer></main>
+#installApp{display:block;width:100%;margin:1.1rem auto 0;background:#513794;color:white;font-size:17px;font-weight:800;max-width:620px}#installApp[hidden]{display:none}#updateApp{background:#ffdfaa;padding:8px 14px;min-height:44px;font-size:14px}#updateInfo,#offlineNotice{display:block}#helpInstall{background:#fff7e6}#helpInstall p{line-height:1.6}#welcome{text-align:center;background:#fff8e9;color:#183a34}#welcome img{border-radius:20px}#welcome button,.backup button{width:100%;margin:7px 0;font-weight:750}#welcome #later{background:#205b97;color:white}.backup{max-width:620px;margin:18px auto}.backup p{font-size:16px;margin:10px 0}.backup small{display:block;margin-bottom:10px}.backup #restoreData{background:#205b97}#backupFile[hidden]{display:none}#backupMsg{font-weight:bold;overflow-wrap:anywhere}
+</style>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.19</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br>Τα δεδομένα μένουν στη συσκευή σου.</footer></main>
 <script>
 let installRequest
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
@@ -77,7 +78,7 @@ async function checkNew(){
  const reg=await navigator.serviceWorker.getRegistration('./')
  if(!reg)throw Error()
  await reg.update()
- if(version==='0.18'){m.textContent='Έχεις την έκδοση 0.18.';return}
+ if(version==='0.19'){m.textContent='Έχεις την έκδοση 0.19.';return}
  const w=reg.installing||reg.waiting
  if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
  const timer=setTimeout(fail,15000)
@@ -427,6 +428,96 @@ function energy(p,d,caption,usual=false){
  return `<div class="energy"><b>${caption}</b>${usual?line('Μεταβολισμός ηρεμίας (BMR)',v?.rest):''}${line((d.routine?'Δαπάνη ημέρας':'Συνήθης ημερήσια δαπάνη')+' χωρίς οργανωμένη άσκηση',v?.base)}${usual?'':line('Πρόσθετη δραστηριότητα',v?.delta)+line('Συνολική δαπάνη (TDEE)',v?.total)}${line('Στόχος πρόσληψης · '+plan.label,plan.target)}${plan.why?'<small>'+plan.why+' Εμφανίζεται η διατήρηση.</small>':''}<small>${b.error||(!v?'Συμπλήρωσε φύλο, ηλικία, ύψος και βάρος στο προφίλ.':usual?'Η προπόνηση προστίθεται στο ημερολόγιο.':'Εκτίμηση για όλο το 24ωρο.')}</small></div>`
 }
 function profileFields(){return Object.fromEntries([...$('prof').querySelectorAll('input,select')].map(x=>[x.id,x.value]))}
+function welcome(){
+ const seen='diatrofi-install-seen-v1'
+ if(standalone())return
+ try{if(localStorage.getItem(seen))return}catch{return}
+ const modal=$('welcome')
+ const dismiss=()=>{try{localStorage.setItem(seen,'1')}catch{};modal.close()}
+ modal.oncancel=dismiss
+ $('later').onclick=dismiss
+ $('startInstall').onclick=()=>{dismiss();installAppNow()}
+ addEventListener('appinstalled',dismiss,{once:true})
+ modal.showModal()
+}
+const backupPanel=`<section class="box backup">
+<h2>Αντίγραφο ασφαλείας</h2>
+<p>Η εξαγωγή περιλαμβάνει το αποθηκευμένο προφίλ, τους στόχους και το ημερολόγιο.</p>
+<button class="primary" id="exportData" onclick="exportSaved()">↓ Εξαγωγή δεδομένων</button>
+<p>Φύλαξε το αρχείο και σε ιδιωτικό φάκελο στο Google Drive, στο iCloud ή στο OneDrive. Αν χαθεί το κινητό, θα μπορείς να το επαναφέρεις σε άλλη συσκευή.</p>
+<small>Το αρχείο περιέχει προσωπικά στοιχεία. Δεν είναι κρυπτογραφημένο. Η μεταφορά στο cloud γίνεται από εσένα.</small>
+<button class="primary" id="restoreData" onclick="$('backupFile').click()">↑ Επαναφορά από αρχείο</button>
+<input hidden id="backupFile" type="file" accept=".json,application/json" onchange="restoreSaved(this)">
+<p role="status" id="backupMsg"></p>
+</section>`
+function exportSaved(){
+ const m=$('backupMsg')
+ try{
+ const pack={app:'diatrofi',version:1,created:new Date().toISOString(),data}
+ const blob=new Blob([JSON.stringify(pack)],{type:'application/json'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob)
+ a.download='diatrofi-'+today()+'-'+new Date().toTimeString().slice(0,8).replaceAll(':','')+'.json'
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ m.textContent='Αναζήτησε το '+a.download+' στις Λήψεις. Ανέβασέ το στον προσωπικό σου χώρο στο cloud.'
+ }catch{m.textContent='Η εξαγωγή απέτυχε. Δοκίμασε ξανά.'}
+}
+function verifyBackup(b){
+ const ok=x=>{if(!x)throw Error('format')}
+ const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
+ const fields=(x,allowed)=>ok(obj(x)&&Object.keys(x).every(k=>allowed.includes(k)))
+ const num=(x,min=0,max=1e8)=>Number.isFinite(x)&&x>=min&&x<=max
+ const validDate=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&new Date(k+'T00:00:00Z').toISOString().slice(0,10)===k
+ const checkProfile=(p,routine=false)=>{
+ const limits={sleep:12,hours:16,work:5,stand:20,steps:20000,awake:24}
+ if(!routine)Object.assign(limits,{sex:2,age:120,height:260,weight:500,aim:2})
+ fields(p,Object.keys(limits))
+ for(const [k,v] of Object.entries(p)){
+ ok((typeof v==='number'||typeof v==='string'&&/^\d{0,6}(?:\.\d+)?$/.test(v))&&num(+v,0,limits[k]))
+ if(['sex','aim','work'].includes(k))ok(Number.isInteger(+v))
+ }
+ }
+ ok(obj(b)&&b.app==='diatrofi'&&b.version===1&&typeof b.created==='string'&&Number.isFinite(Date.parse(b.created)))
+ const d=b.data
+ fields(d,['profile','days','goals']);checkProfile(d.profile);ok(obj(d.days))
+ if(d.goals!==undefined){ok(obj(d.goals));for(const [k,v] of Object.entries(d.goals))ok(validDate(k)&&[0,1,2].includes(v))}
+ for(const [k,day] of Object.entries(d.days)){
+ ok(validDate(k));fields(day,['done','list','moves','routine'])
+ ok(typeof day.done==='boolean'&&Array.isArray(day.list))
+ if(day.routine!==undefined)checkProfile(day.routine,true)
+ for(const x of day.list){
+ fields(x,['i','n','factor','w','q','desc','upf'])
+ ok(Number.isInteger(x.i)&&records[x.i]&&num(x.q,0.001)&&num(x.n,0.001)&&num(x.factor,0.000001)&&[0,1].includes(x.w))
+ ok(typeof x.desc==='string'&&x.desc.length<200&&!/[<>&]/.test(x.desc)&&(x.upf===undefined||typeof x.upf==='boolean'))
+ }
+ if(day.moves!==undefined){
+ ok(Array.isArray(day.moves))
+ for(const a of day.moves){
+ fields(a,['type','min','extra','kcal'])
+ ok(Number.isInteger(a.type)&&types[a.type]&&Number.isInteger(a.min)&&num(a.min,1,1440)&&typeof a.extra==='boolean'&&num(a.kcal))
+ }
+ }
+ }
+ return d
+}
+async function restoreSaved(input){
+ const f=input.files[0],m=$('backupMsg')
+ if(!f)return
+ input.value=''
+ let next,created
+ try{
+ if(f.size>20*1024*1024)throw Error()
+ const b=JSON.parse(await f.text())
+ next=verifyBackup(b)
+ created=new Date(b.created).toLocaleString('el-GR')
+ }catch{m.textContent='Το αρχείο δεν είναι έγκυρο αντίγραφο της εφαρμογής. Τα δεδομένα σου έμειναν όπως ήταν.';return}
+ if(!m.isConnected)return
+ const days=Object.keys(next.days).length
+ if(!confirm('Αντίγραφο '+created+' · Ημέρες ημερολογίου: '+days+'\n\nΘα αντικατασταθούν το προφίλ, οι στόχοι και όλες οι καταγραφές σε αυτή τη συσκευή. Αν θέλεις να τα κρατήσεις, πάτησε Ακύρωση και κάνε πρώτα εξαγωγή.\n\nΝα γίνει επαναφορά;')){m.textContent='Η επαναφορά ακυρώθηκε.';return}
+ try{localStorage.setItem(key,JSON.stringify(next))}catch{m.textContent='Η αποθήκευση απέτυχε. Τα προηγούμενα δεδομένα διατηρήθηκαν.';return}
+ data=next;profile();alert('Η επαναφορά ολοκληρώθηκε. Ημέρες ημερολογίου: '+days)
+}
+
 let special=false
 function refresh(){
  const fields=profileFields(),p=special?data.profile:fields,d=special?{...day(),routine:fields}:{},b=budget(p,d)
@@ -450,7 +541,7 @@ function profile(single=false){track(single?'routine':'profile');
  <p id="walkInfo" class="hint"></p><div id="estimate" aria-live="polite"></div>
  <details><summary>Πώς υπολογίζεται;</summary><p>Ο στόχος ισχύει από σήμερα. Για απώλεια ή αύξηση εφαρμόζουμε αντίστοιχα ×0,90 ή ×1,10 στη συνολική δαπάνη, με μέγιστη διαφορά 300 kcal. Οι τιμές είναι επιλογές της δοκιμής. Η αλλαγή στόχου δεν αλλάζει τις καύσεις.</p><p>Δοκιμαστικό μοντέλο, χωρίς εξατομικευμένη μέτρηση. Η Mifflin–St Jeor εκτιμά τον μεταβολισμό ηρεμίας ως προσέγγιση του βασικού μεταβολισμού. Μελετήθηκε στις ηλικίες 19–78.</p><p>Μοιράζουμε 24 ώρες σε ύπνο, καθιστική καθημερινότητα, ορθοστασία χωρίς βήματα και περπάτημα (περίπου 100 βήματα/λεπτό). Πολλαπλασιάζουμε την ωριαία δαπάνη ηρεμίας αντίστοιχα με 1, 1,5, 1,8 και 3,6. Η εργασία προσθέτει μόνο προσπάθεια ανά ώρα (0, 0, 0,15, 0,45, 0,9 ή 1,5 επιπλέον μονάδες). Οι συντελεστές είναι παραδοχές της δοκιμής. Η εργασία μπορεί να συμπίπτει με τον χρόνο όρθιος.</p><p>Στο ημερολόγιο, πρόσθετη άσκηση αντί καθιστικού χρόνου υπολογίζεται ως (MET − 1,3) × κιλά × ώρες ή με τις ενεργές kcal του ρολογιού.</p></details>
  <button class="primary">Αποθήκευση${single?' για αυτή την ημέρα':''}</button><p id="msg" role="status"></p></form>
- ${single?'<button onclick="resetRoutine()">Επιστροφή στις συνήθειες του προφίλ</button>':'<details class="privacy"><summary>Προσωπικά δεδομένα</summary><p>Το προφίλ και το ημερολόγιο αποθηκεύονται σε αυτή τη συσκευή. Η ενημέρωση της εφαρμογής δεν απαιτεί διαγραφή.</p><button id="erase">Διαγραφή προσωπικών δεδομένων</button></details>'}`
+ ${single?'<button onclick="resetRoutine()">Επιστροφή στις συνήθειες του προφίλ</button>':backupPanel+'<details class="privacy"><summary>Προσωπικά δεδομένα</summary><p>Το προφίλ και το ημερολόγιο αποθηκεύονται σε αυτή τη συσκευή. Η ενημέρωση της εφαρμογής δεν απαιτεί διαγραφή.</p><button id="erase">Διαγραφή προσωπικών δεδομένων</button></details>'}`
  if(!single)$('erase').onclick=()=>{
  if(!confirm('Θα διαγραφούν το προφίλ, οι στόχοι και όλες οι ημέρες με τα τρόφιμα και τις δραστηριότητές σου. Συνέχεια;'))return
  if(!confirm('Οριστική διαγραφή όλων των προσωπικών δεδομένων της εφαρμογής; Η ενέργεια δεν αναιρείται.'))return
@@ -561,4 +652,5 @@ addEventListener('popstate',e=>{
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 if(history.state?.diatrofi)restorePage(history.state)
 else home()
+if(currentPage?.page==="home")welcome()
 </script></html>
