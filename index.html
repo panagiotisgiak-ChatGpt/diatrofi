@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffb254"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><title>Μαθαίνω να τρέφομαι</title>
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><meta name="theme-color" content="#ffb254"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><title>Μαθαίνω να τρέφομαι</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ffb254 linear-gradient(140deg,#ffd48d,#ffa644 75%) fixed;color:#183a34;font:17px/1.45 system-ui,sans-serif;min-height:100vh}main{max-width:950px;margin:auto;padding:26px 20px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:750;font-size:15px}header span{font-size:12px;background:#ffffff65;border-radius:20px;padding:6px 12px}button,input,select{font:inherit;color:inherit;max-width:100%;border:0;border-radius:14px;padding:12px;background:#fff9e9;min-height:48px}button{cursor:pointer;font-weight:700;transition:.15s}button:hover{transform:translateY(-2px);filter:brightness(.96)}button:active{transform:scale(.98)}button:focus-visible{outline:4px solid #842c00}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6.3vw,64px);line-height:1.04;letter-spacing:-.045em}h2{font-size:23px;line-height:1.22}p{margin-top:8px}small,.hint{font-size:14px;color:#425c55}.hero{display:flex;align-items:center;justify-content:space-between;padding:18px 2% 12px}.hero svg{width:35%;flex-shrink:0;transform:rotate(-12deg)}.hero p{font-size:19px;margin-top:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box,.card{background:#fff8e9;padding:24px;border-radius:24px;box-shadow:0 6px 0 #8e440c22}.card{text-align:left;display:flex;flex-direction:column;align-items:start;color:#124c3a}.card:nth-child(2){color:#20497c;background:#f3f7ff}.card p{font-weight:450;color:#344a43;margin-bottom:20px}.card b,.primary{background:#146049;color:white;border-radius:14px;padding:13px 17px;width:100%;display:flex;justify-content:space-between}.card:nth-child(2) b{background:#25578e}.card b{margin-top:auto}.icon{width:60px;height:60px;background:#d6eed9;border-radius:18px;padding:11px;margin-bottom:16px}.card:nth-child(2) .icon{background:#dce9ff}nav{margin:22px 0 16px;flex-wrap:wrap}nav button{flex:1;background:#ffffff85;font-size:15px}footer{font-size:13px;text-align:center;margin:20px 0}.box{margin:16px 0}.box button:not(.primary),input,select{background:#f2e9d8}label{display:block;font-weight:650;margin:12px 0 6px}input,select{width:100%;min-width:0}nav .on,.box button.on{background:#183a34;color:white}.row>*{min-width:0}.row button{flex:1}.primary{justify-content:center;margin-top:18px}.item{padding:10px 0;border-bottom:1px solid #e8dcc5}.item button{flex:0 0 46px}strong{font-size:21px}.stat{background:#e2f0db;padding:12px;border-radius:15px}.stat small{display:block}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:14px 0}summary{cursor:pointer;font-weight:bold}#warning{text-align:center;font-size:14px;font-weight:bold}input[type=range]{accent-color:#146049;padding:0}
 @media(max-width:640px){main{padding:16px 13px}.grid{grid-template-columns:1fr;gap:12px}.hero{padding:26px 0 20px}.hero p{font-size:15px}.hero svg{width:32%}.card,.box{padding:17px}.card{display:block}.icon{float:left;width:46px;height:46px;padding:8px;margin:0 12px 6px 0}.card p{font-size:15px;margin-bottom:14px}.card b{clear:both;padding:10px 14px}h2{font-size:20px}.card h2{padding-top:2px}nav{gap:7px;margin:14px 0}nav button,header{font-size:13px}nav button{padding:9px 5px}header span{padding:4px 8px}button{font-size:15px}.row{gap:6px}.row button{padding:9px 5px}body{font-size:16px}}
@@ -76,8 +76,21 @@ dialog{border:none;border-radius:22px;background:#fff8e9;color:inherit;width:min
 #userGuide summary{font-weight:750;padding:13px 0;cursor:pointer}
 #userGuide details[open]{background:#e2f1e3;padding-bottom:5px}
 #userGuide p{margin:0 0 12px}
+#entry[open],#mine[open]{position:fixed;inset:auto 0;top:calc(var(--top,0px) + var(--vh,100dvh)/2);transform:translateY(-50%);margin:0 auto;max-height:calc(var(--vh,100dvh) - 16px)}
+#submitEntry,#myForm .primary{position:sticky;bottom:0;z-index:2;box-shadow:0 6px 0 #fff8e9}
+html.compact #entry.typing :is(#action,#openMine,label[for=food],#quantity details,#preview){display:none}
+html.compact #entry.typing .amountFields label{margin:4px 0}
+html.compact #entry.typing #food{margin:0;padding:7px}
+html.compact #entry.typing #submitEntry{margin-top:5px}
+#learn .item{gap:8px;font-size:15px;overflow-wrap:anywhere}
+#learn .item b{flex:none}
+#learn .row>h2{overflow-wrap:anywhere}
+#result .pair{max-width:100%;overflow-wrap:anywhere}
+.pair em{display:block;font-size:.9em;font-style:normal;font-weight:500}
+#choices .own{background:#d6eafa;color:#174b78}
+#learn h3{line-height:1.3}
 </style>
-<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.25</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.26</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.000</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
 <dialog id="userGuide" aria-labelledby="guideTitle">
 <div class="guideHead"><button type="button" autofocus onclick="this.closest('dialog').close()">← Πίσω</button><h2 id="guideTitle">Βοήθεια</h2></div>
 <details><summary>Πώς προσθέτω ένα τρόφιμο;</summary>
@@ -86,13 +99,13 @@ dialog{border:none;border-radius:22px;background:#fff8e9;color:inherit;width:min
 <p>Δοκίμασε λιγότερα γράμματα. Αν έχεις την ετικέτα, πάτησε <b>Προσθήκη τροφίμου → ★ Τα δικά μου τρόφιμα → Νέο τρόφιμο</b>.</p>
 <p>Αντίγραψε τις τιμές ανά 100 g ή 100 ml. Χρησιμοποίησε τις kcal. Άφησε κενά τα προαιρετικά πεδία που λείπουν.</p>
 <p>Για κεσεδάκι 200 g γράψε 200 στο «Μία μερίδα». Πάτησε <b>Αποθήκευση &amp; επιλογή</b> και μετά διάλεξε πόσο έφαγες. Πάτησε <b>Αποθήκευση</b> για να μπει στη μέρα σου.</p></details>
-<details><summary>Πώς διορθώνω μια καταγραφή;</summary>
+<details><summary>Πώς προσθέτω συμπλήρωμα;</summary><p>Μέτρησε μόνο το δηλωμένο συστατικό. Τα υπόλοιπα συστατικά του σκευάσματος δεν συνυπολογίζονται. Γράψε «συμπλήρωμα» στην αναζήτηση. Κατάγραψε κάθε συστατικό μία φορά στην αντίστοιχη μονάδα. Δεν προτείνεται δόση. Δες Zn και D στις λεπτομέρειες των βιταμινών.</p></details><details><summary>Πώς διορθώνω μια καταγραφή;</summary>
 <p>Στο <b>Ημερολόγιο</b> πάτησε τη μέρα που θέλεις. Πάτησε το μολύβι για αλλαγή ή το × για αφαίρεση.</p><p>Αν αλλάξεις μια ετικέτα στα δικά σου τρόφιμα, οι προηγούμενες καταγραφές κρατούν τις αρχικές τιμές.</p></details>
 <details><summary>Πώς προσθέτω άσκηση;</summary>
 <p>Στην <b>Εικόνα της ημέρας</b> πάτησε <b>Προσθήκη δραστηριότητας</b>. Δήλωσε ως πρόσθετη μόνο την κίνηση που δεν έχεις ήδη μετρήσει στη συνηθισμένη σου μέρα.</p></details>
 <details><summary>Τι σημαίνουν τα χρώματα;</summary>
 <p>🟢 Εντός αναφοράς ή κάλυψη στόχου<br>🟠 Μικρότερη απόκλιση<br>🔴 Μεγαλύτερη απόκλιση<br>⚪ Η μέρα συνεχίζεται ή λείπουν στοιχεία</p>
-<p>Πάτησε ένα κουτάκι για λεπτομέρειες. Η παύλα σημαίνει άγνωστη τιμή. Το ≥ δείχνει ότι το άθροισμα περιλαμβάνει μόνο τις γνωστές τιμές.</p><p>Οι ενδείξεις είναι εκτιμήσεις. Δεν αποτελούν διάγνωση.</p></details>
+<p>Πάτησε ένα κουτάκι για λεπτομέρειες. Η παύλα σημαίνει άγνωστη τιμή. Το ≥ δείχνει ότι το άθροισμα περιλαμβάνει μόνο τις γνωστές τιμές. Στις ίνες και στο ασβέστιο το πράσινο με ≥ σημαίνει ότι οι γνωστές ποσότητες αρκούν για να καλυφθεί η αναφορά.</p><p>Οι ενδείξεις είναι εκτιμήσεις. Δεν αποτελούν διάγνωση.</p></details>
 <details><summary>Πότε θα δω τις τάσεις μου;</summary>
 <p>Όταν τελειώσεις τις καταγραφές σου, κλείσε τη μέρα. Για να εμφανιστούν οι <b>Τάσεις</b> χρειάζονται 4 ολοκληρωμένες ημέρες στις τελευταίες 7 ή 16 στις τελευταίες 30.</p></details>
 <details><summary>Πώς κρατάω αντίγραφο;</summary>
@@ -158,7 +171,7 @@ async function checkNew(){
  const reg=await navigator.serviceWorker.getRegistration('./')
  if(!reg)throw Error()
  await reg.update()
- if(version==='0.25'){m.textContent='Έχεις την έκδοση 0.25.';return}
+ if(version==='0.26'){m.textContent='Έχεις την έκδοση 0.26.';return}
  const w=reg.installing||reg.waiting
  if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
  const timer=setTimeout(fail,15000)
@@ -199,9 +212,9 @@ function journal(){track('journal');
  <label class="datebox">${title} ▾<input aria-label="Αλλαγή ημερομηνίας" type="date" value="${date}" max="${today()}" onclick="if(this.showPicker)this.showPicker()" onchange="if(this.value&&this.checkValidity()){date=this.value;journal()}else this.value=date"></label>
  <section class="box"><button class="primary" style="margin:0" onclick="editor()">＋ Προσθήκη τροφίμου</button><button class="primary" style="background:#25578e;margin-top:10px" onclick="openMove()">＋ Προσθήκη δραστηριότητας</button><button style="width:100%;margin-top:10px" class="routine" onclick="profile(true)">${day().routine?'Επεξεργασία ρουτίνας ημέρας':'Σήμερα άλλαξε η ρουτίνα μου'}</button><div id="list"></div><div id="moves"></div><dialog id="move"></dialog></section>
  <dialog id="learn"></dialog><div id="result" aria-live="polite"></div>
- <dialog id="mine"></dialog><dialog id="entry"><form onsubmit="add(event)"><h2 id="action"></h2><button type="button" id="openMine" onclick="mineList()">★ Τα δικά μου τρόφιμα</button><label for="food">Τρόφιμο</label><input id="food" type="search" autocomplete="off" placeholder="Γράψε π.χ. γάλα" enterkeyhint="search" aria-controls="choices"><div id="choices" aria-label="Αποτελέσματα"></div><div id="quantity"></div><button class="primary" id="submitEntry">Αποθήκευση</button><button type="button" style="width:100%" onclick="$('entry').close()">Ακύρωση</button></form></dialog>`
+ <dialog id="mine"></dialog><dialog id="entry"><form onsubmit="add(event)"><h2 id="action"></h2><button type="button" id="openMine" onclick="mineList()">★ Τα δικά μου τρόφιμα</button><label for="food">Τρόφιμο</label><input id="food" type="search" autocomplete="off" placeholder="Όλα τα τρόφιμα και τα δικά μου ★" enterkeyhint="search" aria-controls="choices"><div id="choices" aria-label="Αποτελέσματα"></div><div id="quantity"></div><button class="primary" id="submitEntry">Αποθήκευση</button><button type="button" style="width:100%" onclick="$('entry').close()">Ακύρωση</button></form></dialog>`
  $('food').oninput=filterFood
- $('food').onfocus=()=>{if(food>=0)$('food').select()}
+ $('food').onfocus=()=>{$('entry').classList.remove('typing');if(food>=0)$('food').select()}
  $('food').onkeydown=e=>{
   if(e.isComposing)return
   const first=$('choices').querySelector('button')
@@ -221,17 +234,17 @@ const searchKeys=records.map((r,i)=>[r.name,...aliases[i]].map(plainFood))
 const MY=10000, escName=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const myFields=[
  ['kcal','Ενέργεια (kcal)',1000],['fat','Λιπαρά (g)',100],['sat','Κορεσμένα (g)',100,true],
- ['carb','Υδατάνθρακες (g)',100],['fiber','Φυτικές ίνες (g)',100,true],['protein','Πρωτεΐνη (g)',100],['ca','Ασβέστιο (mg)',100000,true],['portion','Μία μερίδα',5000,true]]
+ ['carb','Υδατάνθρακες (g)',100],['fiber','Φυτικές ίνες (g)',100,true],['protein','Πρωτεΐνη (g)',100],['ca','Ασβέστιο (mg)',100000,true],['salt','Αλάτι (g)',100,true],['omega','EPA + DHA (mg)',100000,true],['portion','Μία μερίδα',5000,true]]
 function validMine(r){
  if(!r||typeof r.name!=='string'||!r.name.trim()||r.name.length>80||/[\x00-\x1f]/.test(r.name)||!['g','ml'].includes(r.unit)||typeof r.hidden!=='boolean')return false
- return myFields.every(([k,,max,opt])=>(opt&&r[k]===null)||(Number.isFinite(r[k])&&r[k]>=(k==='portion'?.01:0)&&r[k]<=max))&&r.sat<=r.fat
+ return myFields.every(([k,,max,opt])=>(opt&&(r[k]===null||(['salt','omega'].includes(k)&&r[k]===undefined)))||(Number.isFinite(r[k])&&r[k]>=(k==='portion'?.01:0)&&r[k]<=max))&&r.sat<=r.fat
 }
 function syncMine(){
  for(const a of [foods,records,micros,searchKeys])if(a.length>MY)a.length=MY
  ;(data.mine||[]).forEach((r,j)=>{
   if(!validMine(r))return
   const i=MY+j,v=[r.kcal,r.protein,r.carb+(r.fiber||0),r.fat,r.fiber,r.ca,r.sat]
-  records[i]={id:"U"+j,name:r.name,index:i,unit:r.unit,source:'mine',base:r.portion||100,values:v,hidden:r.hidden}
+  records[i]={id:"U"+j,name:r.name,index:i,unit:r.unit,source:'mine',base:r.portion||100,values:v,salt:r.salt,omega:r.omega,hidden:r.hidden}
   foods[i]=[r.name,'μερίδα',r.portion||100,...v,'Δικά μου τρόφιμα']
   micros[i]=null;searchKeys[i]=[plainFood(r.name)]
  })
@@ -247,10 +260,13 @@ function usedMine(j){return Object.values(data.days).some(d=>d.list.some(x=>x.i=
 function chooseMine(j){
  $('mine').close();pickFood(MY+j);$('entry').scrollTop=0
 }
+function findOwn(q){
+ for(const el of $('mineItems').children)el.style.display=plainFood(el.textContent).includes(plainFood(q))?'':'none'
+}
 function mineList(){
  const box=$('mine')
  box.innerHTML=`<div class="myHead"><h2>Τα δικά μου τρόφιμα</h2><button aria-label="Κλείσιμο" onclick="$('mine').close()">×</button></div>
- <button class="primary" onclick="mineForm()">＋ Νέο τρόφιμο</button><div id="mineItems"></div>`
+ <button class="primary" onclick="mineForm()">＋ Νέο τρόφιμο</button><input type="search" aria-label="Αναζήτηση στα δικά μου" placeholder="Αναζήτηση στα δικά μου" oninput="findOwn(this.value)"><div id="mineItems"></div>`
  const active=(data.mine||[]).map((r,j)=>j).filter(j=>data.mine[j]&&!data.mine[j].hidden).sort((a,b)=>collator.compare(data.mine[a].name,data.mine[b].name))
  if(!active.length)$('mineItems').innerHTML='<p>Γράψε μία φορά τις τιμές της ετικέτας. Μετά θα βρίσκεις το τρόφιμο και στην αναζήτηση.</p>'
  for(const j of active){
@@ -305,16 +321,29 @@ function mineForm(j=-1){
 }
 
 function filterFood(){
+ $('entry').classList.remove('typing')
  const q=plainFood($('food').value)
  food=-1;$('quantity').replaceChildren();$('submitEntry').hidden=true
- const hits=records.filter(r=>r&&!r.hidden).map(r=>r.index).filter(i=>!q||searchKeys[i].some(t=>t.startsWith(q)||t.includes(' '+q))).sort((a,b)=>Number(searchKeys[b][0]===q)-Number(searchKeys[a][0]===q)||Number(!searchKeys[a].some(t=>t.startsWith(q)))-Number(!searchKeys[b].some(t=>t.startsWith(q)))||Number(b>=MY)-Number(a>=MY)||Number(a>=45)-Number(b>=45)||collator.compare(foods[a][0],foods[b][0]))
- $('choices').innerHTML=hits.map(i=>`<button type="button" onclick="pickFood(${i})">${i>=MY?"★ ":""}${escName(foods[i][0])}</button>`).join('')||'<p role="status">Δεν βρέθηκε τρόφιμο. Δοκίμασε λιγότερα γράμματα.</p>'
+ const hits=records.filter(r=>r&&!r.hidden).map(r=>r.index).filter(i=>!q||searchKeys[i].some(t=>q.split(/\s+/).every(w=>t.includes(w)))).sort((a,b)=>Number(searchKeys[b][0]===q)-Number(searchKeys[a][0]===q)||Number(!searchKeys[a].some(t=>t.startsWith(q)))-Number(!searchKeys[b].some(t=>t.startsWith(q)))||collator.compare(foods[a][0],foods[b][0]))
+ $('choices').innerHTML=hits.map(i=>`<button type="button" class="${i>=MY?'own':''}" onclick="pickFood(${i})">${i>=MY?"★ ":""}${escName(foods[i][0])}</button>`).join('')||'<p role="status">Δεν βρέθηκε τρόφιμο. Δοκίμασε λιγότερα γράμματα.</p>'
  $('choices').scrollTop=0
 }
 function pickFood(i){
+ $('entry').classList.remove('typing')
  food=i;$('food').value=foods[i][0];$('choices').replaceChildren();$('submitEntry').hidden=false
- quantity();$('food').blur()
+ quantity();$('food').blur();$('entry').scrollTop=0
 }
+function adaptEntry(){
+ const v=window.visualViewport
+ document.documentElement.classList.toggle('compact',(v?.height||innerHeight)<630)
+ document.documentElement.style.setProperty('--vh',(v?.height||innerHeight)+'px')
+ document.documentElement.style.setProperty('--top',(v?.offsetTop||0)+'px')
+ if(document.activeElement?.id==='q'&&$('entry')?.open)$('entry').scrollTop=0
+}
+window.visualViewport?.addEventListener('resize',adaptEntry)
+window.visualViewport?.addEventListener('scroll',adaptEntry)
+window.addEventListener('resize',adaptEntry)
+adaptEntry()
 function editor(i=-1){
  editIndex=i
  const x=day().list[i]
@@ -323,6 +352,9 @@ function editor(i=-1){
  $('entry').showModal()
 }
 function measures(i){
+ if(records[i].source==='supp')return [[unit(i),1]]
+ if(i===759)return [['Πρέζα ≈ 0,3 g',.3],['Κουταλάκι ≈ 5 g',5],['Γραμμάρια (g)',1]]
+
  if(i>=MY){
   const r=data.mine[i-MY]
   return [...(r.portion?[['Μερίδα',r.portion]]:[]),[r.unit==='ml'?'ml':'Γραμμάρια (g)',1]]
@@ -345,22 +377,27 @@ function measures(i){
 }
 let measuresNow=[]
 function foodNote(r){
+ if(r.source==='supp')return '<p>Γράψε τη συνολική ποσότητα του συστατικού που πήρες, σε '+r.unit+' όπως αναγράφεται στην ετικέτα. '+(r.id==='S4'?'Άθροισε EPA και DHA, όχι το συνολικό ιχθυέλαιο. Η ενέργεια αφορά μόνο αυτά τα λιπαρά.':r.id==='S5'?'Χρησιμοποίησε μg, όχι IU.':'Μην γράψεις τον αριθμό των δισκίων.')+'</p>'
+
  if(r.source==='mine')return '<p>Ετικέτα · '+fmt(r.values[0])+' kcal / 100 '+r.unit+'</p>'
  const pairs=Object.entries(r.ingredientsPer100)
  const note=r.source==='reference'?r.description:r.source==='legacy'?'Δοκιμαστική τιμή έκδοσης 0.12':r.source==='USDA'?'Ενδεικτική αντιστοίχιση USDA · '+r.description+(r.estimatedFields?'<br>Εκτίμηση για '+Object.entries(r.estimatedFields).map(([field,id])=>(field==='sat_g'?'κορεσμένα':'ίνες')+' με βάση το τρόφιμο «'+byCode[id].name+'»').join(', '):''):pairs.length===1&&pairs[0][1]===100?'Ενδεικτική τιμή από παρόμοιο τρόφιμο · '+(byCode[pairs[0][0]]?.name||window.foodDB.ingredients?.[pairs[0][0]]?.name||'Gruyère'):'Εκτίμηση ανά 100 '+r.unit+' · '+pairs.map(([k,w])=>(byCode[k]?.name||window.foodDB.ingredients?.[k]?.name||({NDB20130:'Αλεύρι κριθαριού',NDB1023:'Γραβιέρα τύπου Gruyère',NDB15001:'Γαύρος ωμός'})[k])+' '+w+' g').join(' · ')
  return '<details style="margin:10px 0;font-size:14px"><summary>≈ '+fmt(r.values[0])+' kcal / 100 '+r.unit+' · '+(r.source==='model'?'Εκτίμηση':'Πηγή')+'</summary><p>'+note+'</p></details>'
 }
 function quantity(){
+ const supp=records[food].source==='supp'
  const old=day().list[editIndex],x=old?.i===food?old:null
  measuresNow=measures(food)
  let idx=food>=MY||food===35||measuresNow.length===1?0:1,n=measuresNow.length===1?100:1
+ if(supp)n=''
+ if(food===759)idx=2,n=1
  if(x){
  n=x.w?x.q:(x.n??x.q/(foods[food][2]*(x.factor??1)))
  const grams=x.q/n
  idx=x.w?measuresNow.length-1:measuresNow.findIndex(a=>Math.abs(a[1]-grams)<.00001)
  if(idx<0){idx=measuresNow.length-1;measuresNow.splice(idx,0,['Παλιά μονάδα ('+fmt(grams)+' '+unit(food)+')',grams])}
  }
- $('quantity').innerHTML=`<div class="amountFields"><label>Ποσότητα<input id="q" type="number" step="any" min="0.01" inputmode="decimal" required value="${n}" onfocus="this.select()" oninput="previewAmount()"></label><label>Είδος<select id="measure" onchange="previewAmount()">${options(measuresNow.map(a=>a[0]),idx)}</select></label></div><div id="preview" aria-live="polite"></div>${foodNote(records[food])}`
+ $('quantity').innerHTML=`<div class="amountFields"><label>${supp?'Σύνολο':'Ποσότητα'}<input id="q" enterkeyhint="done" type="number" step="any" min="0.01" inputmode="decimal" required value="${n}" onfocus="this.select();this.closest('dialog').classList.add('typing')" oninput="previewAmount()"></label><label>Είδος<select id="measure" onchange="previewAmount()">${options(measuresNow.map(a=>a[0]),idx)}</select></label></div><div id="preview" aria-live="polite"></div>${foodNote(records[food])}`
  previewAmount()
 }
 function previewAmount(){
@@ -379,10 +416,32 @@ function add(e){
 function removeItem(i){let d=day();d.list.splice(i,1);d.done=false;if(!d.list.length&&!acts(d).length&&!d.routine)delete data.days[date];save();results()}
 // Approximate trial nutrients per 100 g (milk per 100 ml). Unknown recipes stay null.
 const plantIDs=[3,5,6,10,11,14,15,19,20,21,25,26,27,28,29,30,31,32,36,37,38,39,40,41,44]
-function sources(l,fn,unit){
- const amounts={}
- for(const x of l)amounts[x.i]=(amounts[x.i]||0)+fn(x.i)*x.q/100
- return Object.entries(amounts).filter(([i,n])=>n>.001).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([i,n])=>`<div class="row item"><span>${escName(foods[i][0])}</span><b style="white-space:nowrap">${n<.05?'&lt;0,05':fmt(n)} ${unit}</b></div>`).join('')||'<p>Δεν προκύπτει πηγή από τις διαθέσιμες τιμές.</p>'
+function sources(l,fn,u){
+ const entries=l.map(x=>({x,n:fn(x.i)==null?null:fn(x.i)*x.q/100})).sort((a,b)=>(b.n??-1)-(a.n??-1))
+ return entries.map(({x,n})=>`<div class="row item"><span>${escName(foods[x.i][0])}<br><small>${fmt(x.q)} ${unit(x.i)}</small></span><b>${n==null?'—':(n>0&&n<.05?'&lt;0,05':fmt(n))+' '+u}</b></div>`).join('')
+}
+function omega(i){
+ const r=records[i],v=r.values
+ return r.omega??(v[12]!=null&&v[13]!=null?(v[12]+v[13])*1000:null)
+}
+function totals(d,f){
+ const known=d.list.filter(x=>f(x.i)!=null)
+ const n=known.reduce((a,x)=>a+f(x.i)*x.q/100,0),partial=known.length!==d.list.length
+ return {n,partial,shown:!known.length?'—':(partial?'≥ ':'')+fmt(n)}
+}
+function extras(d,id){
+ if(id===11){
+ const m=minutes(d),items=acts(d).map(a=>'<div class="row item"><span>'+types[a.type][0]+'</span><b>'+a.min+'′</b></div>').join('')
+ return {title:'Άσκηση',u:'λεπτά',val:m,goal:null,color:m?'green':'pending',msg:m?'Καταγράφηκε κίνηση':'Χωρίς καταγραφή',sub:m+' λεπτά δραστηριότητας',body:'<p>Εδώ αθροίζονται τα λεπτά όλων των δραστηριοτήτων, μαζί με την εργασία που δήλωσες ξεχωριστά. Μόνο η επιπλέον κίνηση αυξάνει τη δαπάνη. Το πράσινο δείχνει καταγραφή, χωρίς αξιολόγηση της έντασης.</p>'+items+'<button class="primary" onclick="this.closest(&quot;dialog&quot;).close();openMove()">＋ Δραστηριότητα</button>'}
+ }
+ const salt=id===10,f=salt?i=>records[i].salt:omega,{n,partial,shown}=totals(d,f)
+ const u=salt?'g':'mg',title=salt?'Αλάτι':'Ω-3',goal=salt?5:250
+ let color='pending',msg=partial?'Ελλιπή στοιχεία':'Σε εξέλιξη'
+ if(salt&&n>=5){color='red';msg='Στο όριο ή πάνω'}
+ else if(!salt&&n>=250){color='green';msg='Καλύφθηκε'}
+ else if(d.done&&!partial){color=salt?'green':'amber';msg=salt?'Κάτω από το όριο':'Κάτω από την αναφορά'}
+ const info=salt?'Για ενήλικες ο ΠΟΥ προτείνει λιγότερα από 5 g αλάτι την ημέρα. Υπολογίζουμε το ισοδύναμο αλατιού από νάτριο (× 2,5) με στοιχεία USDA ή από την ετικέτα. Το αλάτι που προσθέτεις στο πιάτο καταγράφεται χωριστά. Οι συνταγές και οι μάρκες διαφέρουν. Αν η συνταγή δεν περιλαμβάνει πρόσθετο αλάτι, η εκτίμηση μπορεί να είναι χαμηλή.':'Η EFSA δίνει ως αναφορά για ενήλικες 250 mg EPA και DHA μαζί. Το φυτικό ω-3 (ALA) δεν προστίθεται εδώ.'
+ return {title,u,val:shown,goal,color,msg,sub:shown+' '+u+(salt?' · όριο < 5 g':' EPA + DHA · αναφορά 250 mg'),body:'<p>'+info+'</p>'+(partial?'<p>Η παύλα σημαίνει άγνωστη τιμή. Το ≥ δείχνει το γνωστό άθροισμα.</p>':'')+'<h3>Από όσα κατέγραψες</h3>'+sources(d.list,f,u)}
 }
 function nutrients(d){
  const male=+data.profile.sex===2,known=!!+data.profile.sex
@@ -391,11 +450,11 @@ function nutrients(d){
  const units=['mg','μg','μg','μg','mg']
  let n=0,partial=d.list.some(x=>!micros[x.i]||micros[x.i].includes(null))
  const detail=refs.map((ref,i)=>{
- const f=id=>micros[id]?.[i]??0,val=d.list.reduce((s,x)=>s+f(x.i)*x.q/100,0)
+ const f=id=>micros[id]?.[i],{n:val,partial:incomplete,shown}=totals(d,f)
  if(ref&&val>=ref)n++
- return `<details><summary>${names[i]} · ${!d.list.some(x=>micros[x.i]?.[i]!=null)?'—':ref?Math.floor(100*val/ref)+'%':'Χρειάζεται φύλο'}</summary><p>${partial?'Μερικό άθροισμα':'Εκτίμηση'} ≈ ${fmt(val)} ${units[i]}${ref?' / '+ref+' '+units[i]:''}</p>${sources(d.list,f,units[i])}<p>Πηγές · ${tips[i]}</p></details>`
+ return `<details><summary>${names[i]} · ${!d.list.some(x=>micros[x.i]?.[i]!=null)?'—':ref?Math.floor(100*val/ref)+'%':'Χρειάζεται φύλο'}</summary><p>${incomplete?'Μερικό άθροισμα':'Εκτίμηση'} ${shown} ${units[i]}${ref?' / '+ref+' '+units[i]:''}</p>${sources(d.list,id=>micros[id]?.[i],units[i])}<p>Πηγές · ${tips[i]}</p></details>`
  }).join('')
- return {title:'Βιταμίνες',val:known?n+' / 5':'Δες πηγές',msg:!known?'Χωρίς προφίλ':partial?'Ελλιπή στοιχεία':'Καλύφθηκαν',sub:'C, K, B9, B12 και Mg',color:!known||partial?'pending':n===5?'green':!d.done?'pending':n>=3?'amber':'red',body:`<p>Τέσσερις βιταμίνες και ένα μέταλλο, το μαγνήσιο. Μετράμε πόσες από τις πέντε αναφορές καλύφθηκαν χωριστά. Πάτησε σε κάθε γραμμή για τις πηγές.</p>${partial?'<p><b>Λείπουν τιμές για '+[...new Set(d.list.filter(x=>!micros[x.i]).map(x=>foods[x.i][0]))].join(', ')+'. Τα ποσοστά αφορούν μόνο τα γνωστά τρόφιμα.</b></p>':''}${detail}<p>Δοκιμαστικές τιμές τροφίμων για υγιείς ενήλικες. Μετά το κλείσιμο, 5 καλύψεις δίνουν πράσινο, 3–4 πορτοκαλί και 0–2 κόκκινο. Δεν διαπιστώνεται ανεπάρκεια από μία ημέρα.</p>`}
+ return {title:'Βιταμίνες',val:known?n+' / 5':'Δες πηγές',msg:!known?'Χωρίς προφίλ':partial?'Ελλιπή στοιχεία':'Καλύφθηκαν',sub:'C, K, B9, B12 και Mg',color:!known||partial?'pending':n===5?'green':!d.done?'pending':n>=3?'amber':'red',body:`<p>Τέσσερις βιταμίνες και ένα μέταλλο, το μαγνήσιο. Μετράμε πόσες από τις πέντε αναφορές καλύφθηκαν χωριστά. Πάτησε σε κάθε γραμμή για τις πηγές.</p>${partial?'<p><b>Λείπουν τιμές για '+[...new Set(d.list.filter(x=>!micros[x.i]||micros[x.i].includes(null)).map(x=>escName(foods[x.i][0])))].join(', ')+'. Τα ποσοστά αφορούν μόνο τα γνωστά τρόφιμα.</b></p>':''}${detail}${[['Ψευδάργυρος','zn','mg'],['Βιταμίνη D','vitD','μg']].map(([label,key,u])=>{const f=i=>records[i][key];return '<details><summary>'+label+' · '+totals(d,f).shown+' '+u+'</summary>Επιπλέον καταγραφή εκτός των πέντε δεικτών.'+sources(d.list,f,u)+'</details>'}).join('')}<p>Δοκιμαστικές τιμές τροφίμων για υγιείς ενήλικες. Μετά το κλείσιμο, 5 καλύψεις δίνουν πράσινο, 3–4 πορτοκαλί και 0–2 κόκκινο. Δεν διαπιστώνεται ανεπάρκεια από μία ημέρα.</p>`}
 }
 records.forEach((r,i)=>{const k=+r.id.slice(1);if(i>=45&&i<MY&&((k>=307&&k<=329)||(k>=338&&k<=395)||(k>=421&&k<=491)||(k>=501&&k<=506)))plantIDs.push(i)})
 function gut(d){
@@ -411,7 +470,7 @@ function gut(d){
  if(share>=.25){color='amber';msg='Μικτή εικόνα'}
  if(d.done&&share>=.5){color='red';msg='Υψηλή συμμετοχή'}
  const val=steps===1?'1 βήμα':steps+' βήματα'
- const flags=l.map((x,j)=>`<label class="check"><input type="checkbox" ${x.upf?'checked':''} onchange="markFood(${j},this.checked)">${escName(foods[x.i][0])} · ${fmt(x.q)} ${unit(x.i)}</label>`).join('')
+ const flags=l.map((x,j)=>records[x.i].source==='supp'?'':`<label class="check"><input type="checkbox" ${x.upf?'checked':''} onchange="markFood(${j},this.checked)">${escName(foods[x.i][0])} · ${fmt(x.q)} ${unit(x.i)}</label>`).join('')
  return {title:'Μικροβίωμα',color,val,msg,sub:'',body:`<div id="gutSummary">${gutSummary(plants,yogurt,fibre,marked,share)}</div>
  <details><summary>Υπερεπεξεργασμένα τρόφιμα</summary><p>Σημείωσε μόνο όσα αναγνωρίζεις από τα συστατικά τους. Η συσκευασία από μόνη της δεν αρκεί. Αν δεν ξέρεις, άφησε το κουτάκι κενό.</p>${flags}</details>
  <details><summary>Πώς βγαίνει το χρώμα;</summary><p>Μετράμε ένα βήμα για την πρώτη φυτική τροφή, ένα για τρία διαφορετικά είδη, ένα για 10 g ινών και ένα για 50 g απλού γιαουρτιού. Για κάθε φυτό μετρά τουλάχιστον το ¼ μιας τυπικής μερίδας. Σύνθετα φαγητά δεν αναλύονται σε υλικά.</p><p>Στη διάρκεια της ημέρας το πρώτο βήμα δίνει πράσινο. Στο κλείσιμο χρειάζονται δύο, αλλιώς εμφανίζεται πορτοκαλί. Αν τα σημειωμένα υπερεπεξεργασμένα δίνουν τουλάχιστον 25% της καταγεγραμμένης ενέργειας, η ένδειξη γίνεται πορτοκαλί και από 50% κόκκινη μόνο στο κλείσιμο.</p><p>Δοκιμαστικοί κανόνες για συζήτηση στην τάξη. Δεν μετρούν το μικροβίωμα ή τη μεταβολή του.</p></details>`}
@@ -426,31 +485,27 @@ function markFood(i,checked){
 }
 const popInfo=[]
 function tile(id,title,u,val,goal,color,status,detail){
- const text=goal==null?'':(id===6?'έως ':'από ')+goal
+ const text=goal==null?'':([2,3].includes(id)?'':id===10?'κάτω από ':id===6?'έως ':'από ')+goal
  popInfo[id]={status,detail,color}
- return `<button type="button" class="stat ${color}" onclick="explain(${id})" aria-label="${title}, ${val} ${text} ${u}. ${status}. Λεπτομέρειες"><span class="what">${title}</span><span class="measure">${u}</span><span class="pair"><b>${val}</b> ${text}</span></button>`
+ return `<button type="button" class="stat ${color}" onclick="explain(${id})" aria-label="${title}, ${val} ${text} ${u}. ${status}. Λεπτομέρειες"><span class="what">${title}</span><span class="measure">${u}</span><span class="pair"><b>${val}</b><em>${text}</em></span></button>`
 }
 function bonus(d){
  const a=nutrients(d),b=gut(d),has=!!+data.profile.sex
- return tile(7,a.title,'Δείκτες',has?a.val.split(' ')[0]:'—',has?5:null,a.color,a.msg,a.sub)+tile(8,b.title,'Βήματα',b.val.split(' ')[0],4,b.color,b.msg,'Επιλογές της ημέρας')
-}
-function examples(i){
- const list=[[[3,35],[9,200],[11,150]],[[12,100],[6,200],[9,200]],[[3,35],[29,40],[28,120]],[[8,14],[27,25],[15,75]],[[6,150],[10,170],[29,40]],[[7,100],[9,200],[13,50],[27,30]],[[23,10],[8,10],[9,140]]][i]
- return list.map(([k,q])=>`<div class="row item"><span>${escName(foods[k][0])} · ${q} g</span><b style="white-space:nowrap">≈ ${fmt((i===2?Math.max(0,foods[k][5]-foods[k][7]):foods[k][i+3])*q/100)} ${i===0?'kcal':i===5?'mg':'g'}</b></div>`).join('')
+ return tile(7,a.title,'Δείκτες',has?a.val.split(' ')[0]:'—',has?5:null,a.color,a.msg,a.sub)+tile(8,b.title,'Βήματα',b.val.split(' ')[0],4,b.color,b.msg,'Επιλογές της ημέρας')+[9,10,11].map(i=>{const a=extras(d,i);return tile(i,a.title,a.u,a.val,a.goal,a.color,a.msg,a.sub)}).join('')
 }
 function explain(i){
  const d=day(),el=$('learn')
  const notes=[
  ['Ενέργεια','Το σώμα χρειάζεται ενέργεια ακόμη και στον ύπνο.'],
  ['Πρωτεΐνη','Συμβάλλει στην κατασκευή και συντήρηση των ιστών.'],
- ['Υδατάνθρακες','Δίνουν ενέργεια για καθημερινές δραστηριότητες.'],
+ ['Υδατάνθρακες','Οι υδατάνθρακες εδώ δεν περιλαμβάνουν τις φυτικές ίνες. Στα προσωπικά τρόφιμα χρησιμοποιούμε την τιμή της ευρωπαϊκής ετικέτας.'],
  ['Λιπαρά','Παρέχουν ενέργεια και βοηθούν στην απορρόφηση ορισμένων βιταμινών.'],
  ['Φυτικές ίνες','Βοηθούν τη λειτουργία του εντέρου.'],
  ['Ασβέστιο','Συμβάλλει στη διατήρηση οστών και δοντιών.'],
- ['Κορεσμένα','Είναι μέρος των συνολικών λιπαρών. Η ενδεικτική ποσότητα μέχρι το κλείσιμο είναι το 10% της εκτιμώμενης ημερήσιας δαπάνης διά 9 kcal ανά γραμμάριο. Στο κλείσιμο συγκρίνουμε με το 10% της πραγματικής καταγραφής.']]
+ ['Κορεσμένα','Είναι μέρος των συνολικών λιπαρών. Η ενδεικτική ποσότητα μέχρι το κλείσιμο είναι το 10% του ημερήσιου στόχου πρόσληψης διά 9 kcal ανά γραμμάριο. Στο κλείσιμο συγκρίνουμε με το 10% της πραγματικής καταγραφής.']]
  let title,body
- if(i<7){let [t,desc]=notes[i];title=t;body=`<p>${desc}</p><h3>Από όσα κατέγραψες</h3>${sources(d.list,id=>i===2?Math.max(0,foods[id][5]-foods[id][7]):foods[id][i+3],i===0?'kcal':i===5?'mg':'g')}<h3>Ενδεικτικές ποσότητες ανά τρόφιμο</h3>${examples(i)}`}
- else ({title,body}=i===7?nutrients(d):gut(d))
+ if(i<7){let [t,desc]=notes[i];title=t;body=`<p>${desc}</p><h3>Από όσα κατέγραψες (${d.list.length})</h3>${sources(d.list,id=>i===2?Math.max(0,foods[id][5]-foods[id][7]):foods[id][i+3],i===0?'kcal':i===5?'mg':'g')}`}
+ else ({title,body}=i===7?nutrients(d):i===8?gut(d):extras(d,i))
  el.innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="Κλείσιμο" style="flex:0 0 46px" onclick="$('learn').close()">×</button></div><div class="stat ${popInfo[i].color}" id="readout"><b>${popInfo[i].status}</b><small>${popInfo[i].detail}</small></div>${body}<button class="primary" onclick="$('learn').close()">Επιστροφή</button>`
  el.showModal();el.scrollTop=0
 }
@@ -505,8 +560,8 @@ function nutrition(d,p,labels){
    const grams=t?hi*t/100/(j===2?4:9):null
    const mass=j===2?Math.max(0,v[2]-v[4]):v[j]
    c='pending';msg='Σε εξέλιξη';info=''
-   if(grams&&mass>grams&&n>hi){
-    c=mass>grams*1.25&&n>hi*1.25?'red':'amber'
+   if(grams&&mass>grams&&(j===3||n>hi)){
+    c=mass>grams*1.25&&(j===3||n>hi*1.25)?'red':'amber'
     msg=c==='red'?'Πολύ πάνω':'Λίγο πάνω'
    }
    if(j===6&&grams)info='Αναφορά ≈ '+fmt(grams)+' g'
@@ -517,20 +572,21 @@ function nutrition(d,p,labels){
  const goal=[t,protein,t?t*.525/4:null,t?t*.275/9:null,25,ca,t?t*.10/9:null][j]
  const u=j===0?'Θερμίδες':j===5?'mg':'g'
  const detailUnit=j===0?'kcal':u
- const refNum=goal==null?null:([1,6].includes(j)?fmt(goal):Math.round(goal))
+ const refNum=t&&[2,3].includes(j)?Math.round(lo*t/100/(j===2?4:9))+'–'+Math.round(hi*t/100/(j===2?4:9)):goal==null?null:([1,6].includes(j)?fmt(goal):Math.round(goal))
  const val=l.every(x=>x.w)&&j!==0||j===6?fmt(amount):Math.round(amount)
- const note=j===2?'Χωρίς τις ίνες. Ενδεικτικό μέσο του εύρους 45–60% του στόχου πρόσληψης.':j===3?'Ενδεικτικό μέσο του εύρους 20–35% του στόχου πρόσληψης.':j===6?'Το «έως» δείχνει ανώτατη αναφορά, όχι στόχο.':''
- const detail='≈ '+fmt(amount)+' '+detailUnit+(ratio&&n!=null?' · '+fmt(n)+'% της ενέργειας που κατέγραψες':'')+'<br>'+ref+' '+note+(goal==null?'<br>Συμπλήρωσε το προφίλ για την ημερήσια αναφορά.':'')
+ const note=j===2?'Χωρίς τις φυτικές ίνες.':j===3?'Το εύρος σε γραμμάρια αντιστοιχεί στο 20–35% του στόχου θερμίδων.':j===6?'Το «έως» δείχνει ανώτατη αναφορά, όχι στόχο.':''
+ const detail='≈ '+fmt(amount)+' '+detailUnit+(ratio&&n!=null?' · '+fmt(n)+'% της ενέργειας που κατέγραψες':'')+'<br>'+ref+' '+note+([2,3].includes(j)&&t?'<br>Ενδεικτικό εύρος '+refNum+' g.'+(!d.done?' Στο κλείσιμο αξιολογείται το ποσοστό της καταγεγραμμένης ενέργειας.':''):'')+(goal==null?'<br>Συμπλήρωσε το προφίλ για την ημερήσια αναφορά.':'')
  if([4,5,6].includes(j)&&l.some(x=>x.i>=MY&&foods[x.i][3+j]==null)){
   const shown=l.some(x=>foods[x.i][3+j]!=null)?'≥ '+fmt(amount):'—'
-  return tile(j,labels[j],u,shown,refNum,'pending','Ελλιπή στοιχεία','Λείπει η τιμή σε προσωπικό τρόφιμο. Εμφανίζεται μόνο το γνωστό άθροισμα.')
+  const over=j===5&&amount>2500,met=(j===4||j===5)&&goal&&amount>=goal
+  return tile(j,labels[j],u,shown,refNum,over?'red':met?'green':'pending',over?'Πάνω από 2.500 mg':met?'Καλύφθηκε η αναφορά':'Ελλιπή στοιχεία',shown+' '+u+' · '+ref+'<br>Λείπουν τιμές. Το ≥ δείχνει μόνο το γνωστό άθροισμα.')
  }
  return tile(j,labels[j],u,val,refNum,c,msg,detail)
  }).join('')
 }
 const legend=`<details class="guide"><summary>Πώς διαβάζω τα χρώματα;</summary>
-<p>Πράσινο σημαίνει κάλυψη της αναφοράς ή τιμή εντός εύρους. Πορτοκαλί σημαίνει μικρότερη απόκλιση και κόκκινο μεγάλη. Το γκρι δείχνει ότι η καταγραφή συνεχίζεται ή ότι λείπουν στοιχεία. Δες τους ειδικούς κανόνες πατώντας στα δύο τελευταία κουτάκια.</p>
-<p>Μέχρι να ολοκληρώσεις την ημέρα, φαίνονται οι αναφορές που κάλυψες σε πρωτεΐνη, ίνες και ασβέστιο. Η πρόωρη ειδοποίηση για κορεσμένα, λιπαρά και υδατάνθρακες απαιτεί υπέρβαση και του ποσοστού και της αντίστοιχης ποσότητας με βάση τη δαπάνη ημέρας. Χωρίς εκτίμηση δαπάνης περιμένουμε το κλείσιμο. Στο κλείσιμο μετρά το ποσοστό της ενέργειας που καταγράφηκε πραγματικά.</p>
+<p>Πράσινο σημαίνει κάλυψη της αναφοράς ή τιμή εντός εύρους. Πορτοκαλί σημαίνει μικρότερη απόκλιση και κόκκινο μεγάλη. Το γκρι δείχνει ότι η καταγραφή συνεχίζεται ή ότι λείπουν στοιχεία. Δες τους ειδικούς κανόνες πατώντας σε κάθε κουτάκι.</p>
+<p>Μέχρι να ολοκληρώσεις την ημέρα, φαίνονται οι αναφορές που κάλυψες σε πρωτεΐνη, ίνες και ασβέστιο. Στα λιπαρά ειδοποιεί η υπέρβαση του ανώτερου ορίου σε γραμμάρια. Στα κορεσμένα και στους υδατάνθρακες χρειάζεται να ξεπεραστεί και το ποσοστό. Τα γραμμάρια προκύπτουν από τον στόχο πρόσληψης. Χωρίς εκτίμηση δαπάνης περιμένουμε το κλείσιμο. Στο κλείσιμο μετρά το ποσοστό της ενέργειας που καταγράφηκε πραγματικά.</p>
 <p>Για υγιείς ενήλικες. Ενδεικτικές αναφορές EFSA, πρωτεΐνη 0,83 g/kg, ίνες 25 g και ασβέστιο 1.000 mg στα 18–24 έτη ή 950 mg από τα 25. Η κάλυψη δεν σημαίνει ότι περισσότερο είναι καλύτερο. Για το ασβέστιο επισημαίνεται χωριστά υπέρβαση των 2.500 mg.</p>
 <p>Τα ποσοστά αφορούν την ενέργεια των καταγεγραμμένων τροφίμων. Για τους υδατάνθρακες αφαιρούμε κατά προσέγγιση τις ίνες από τους συνολικούς υδατάνθρακες. Για τα κορεσμένα χρησιμοποιούμε την αναφορά του ΠΟΥ.</p>
 <p>Κανόνες της δοκιμής για τα χρώματα, χωρίς διαγνωστική σημασία. Η ενέργεια συγκρίνεται με τον στόχο πρόσληψης της ημέρας (±10%). Απόκλιση πάνω από 25% από το κοντινότερο όριο εμφανίζεται κόκκινη. Μία ημέρα δεν αρκεί για συμπέρασμα σχετικά με τη διατροφή σου.</p></details>`
