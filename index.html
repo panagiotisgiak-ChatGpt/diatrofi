@@ -93,8 +93,14 @@ html.compact #entry.typing #submitEntry{margin-top:5px}
 .aiOptions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.aiOptions label{display:flex;align-items:center;font-size:15px;background:#f2e9d8;padding:9px;border-radius:12px;margin:0;gap:6px}.aiOptions input{width:20px;height:20px;margin:0;accent-color:#13644e;min-height:0}
 .tiles .stat .least{display:block;font-size:clamp(10px,2.95vw,14px);line-height:1.35;color:inherit}
 .tiles .stat:nth-child(8) .what{font-size:clamp(10px,2.88vw,16px)}
-#aiBox small{display:block}li{margin-bottom:8px}</style>
-<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.27</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><details><summary>Βάση τροφίμων · 1.003 και 7 συμπληρώματα</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p></details><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a><br><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
+#aiBox small{display:block}li{margin-bottom:8px}#list .item .portion{flex:1 1 0;min-width:0;background:transparent;padding:4px 0;text-align:left;font:inherit;color:inherit;overflow-wrap:anywhere;border-radius:6px;box-shadow:none}
+#list .portion small{display:inline}#list .portion:active,#list .portion:hover{background:#ffedc8}
+#todayTip{display:flex;align-items:center;margin:20px auto 10px;justify-content:center;gap:9px;border-radius:60px;background:#224f7a;color:white;font-size:clamp(14px,4vw,17px);padding:11px 18px;box-shadow:0 4px 0 #19406933}
+#todayTip span{font-size:23px;background:#fff2cf;border-radius:50%;width:36px;flex:none;line-height:36px}
+#learn .row button.dismiss{flex:0 0 44px;background:#f1e8d6;font-size:20px;min-height:44px}.portionHead,.foodTip{background:#e2f1e4;padding:12px 14px;border-radius:16px;margin:12px 0}.portionHead{font-weight:bold;text-align:center}.foodTip small,#learn>small{display:block;margin-top:6px}.foodTip p{margin:6px 0 0}
+#learn h2{font-size:21px;line-height:1.24;min-width:0}#learn .item{padding:7px 0}
+</style>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.28</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
 <dialog id="userGuide" aria-labelledby="guideTitle">
 <div class="guideHead"><button type="button" autofocus onclick="this.closest('dialog').close()">← Πίσω</button><h2 id="guideTitle">Βοήθεια</h2></div>
 <details><summary>Πώς προσθέτω ένα τρόφιμο;</summary>
@@ -112,7 +118,7 @@ html.compact #entry.typing #submitEntry{margin-top:5px}
 <p>Η παύλα σημαίνει άγνωστη τιμή. «Τουλάχιστον» σημαίνει ότι λείπουν τιμές και το σύνολο μπορεί να είναι μεγαλύτερο. Αν οι γνωστές ποσότητες αρκούν για τον στόχο των ινών ή του ασβεστίου, βλέπεις πράσινο.</p></details>
 <details><summary>Πότε θα δω τις τάσεις μου;</summary>
 <p>Όταν τελειώσεις τις καταγραφές σου, κλείσε τη μέρα. Για να εμφανιστούν οι <b>Τάσεις</b> χρειάζονται 4 ολοκληρωμένες ημέρες στις τελευταίες 7 ή 16 στις τελευταίες 30. Στο τέλος των «Τάσεων» μπορείς να ετοιμάσεις αρχείο TXT για ανάλυση με AI. Το TXT δεν είναι αντίγραφο επαναφοράς.</p></details>
-<details><summary>Πώς κρατάω αντίγραφο;</summary>
+<details><summary>Τι μου έδωσε μια μερίδα;</summary><p>Πάτησε το όνομα ή την ποσότητα στο ημερολόγιο. Το μολύβι διορθώνει την εγγραφή. Κάτω από τη σημερινή εικόνα η λάμπα δείχνει ιδέες με βάση όσα κατέγραψες.</p></details><details><summary>Βάση τροφίμων · 1.003 και 7 συμπληρώματα</summary><p>USDA FoodData Central · SR Legacy, ANSES Ciqual 2025, ΦΑΓΕ, δοκιμαστικές τιμές και εκτιμήσεις συνταγών. Οι μερίδες είναι ενδεικτικές. Για τα νέα ροφήματα προσεγγίζουμε τα 100 ml με 100 g. Δες την πηγή στην επιλογή τροφίμου.</p><a href="https://multimedia.efsa.europa.eu/drvs/index.htm?lang=el" target="_blank" rel="noopener noreferrer">Διατροφικές τιμές αναφοράς της EFSA ↗</a></details><details><summary>Πώς κρατάω αντίγραφο;</summary>
 <p>Στο <b>Προφίλ</b> πάτησε <b>Εξαγωγή δεδομένων</b>. Φύλαξε το αρχείο σε ιδιωτικό φάκελο στο Google Drive, στο OneDrive ή στο iCloud, ώστε να το έχεις αν χαθεί το κινητό. Περιέχει προσωπικά στοιχεία χωρίς κρυπτογράφηση.</p>
 <p>Στη νέα συσκευή πάτησε <b>Προφίλ → Επαναφορά από αρχείο</b>. Η επαναφορά αντικαθιστά όσα υπάρχουν εκεί. Δεν γίνεται αυτόματος συγχρονισμός.</p></details>
 <details><summary>Πώς διαγράφω τα δεδομένα μου;</summary>
@@ -175,7 +181,7 @@ async function checkNew(){
  const reg=await navigator.serviceWorker.getRegistration('./')
  if(!reg)throw Error()
  await reg.update()
- if(version==='0.27'){m.textContent='Έχεις την έκδοση 0.27.';return}
+ if(version==='0.28'){m.textContent='Έχεις την έκδοση 0.28.';return}
  const w=reg.installing||reg.waiting
  if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
  const timer=setTimeout(fail,15000)
@@ -524,7 +530,7 @@ function explain(i){
  if(i<7){let [t,desc]=notes[i];title=t;body=`<p>${desc}</p><h3>Από όσα κατέγραψες (${d.list.length})</h3>${sources(d.list,id=>i===2?Math.max(0,foods[id][5]-foods[id][7]):foods[id][i+3],i===0?'kcal':i===5?'mg':'g')}`}
  else ({title,body}=i===7?nutrients(d):i===8?gut(d):extras(d,i))
  el.innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="Κλείσιμο" style="flex:0 0 46px" onclick="$('learn').close()">×</button></div><div class="stat ${popInfo[i].color}" id="readout"><b>${popInfo[i].status}</b><small>${popInfo[i].detail}</small></div>${body}<button class="primary" onclick="$('learn').close()">Επιστροφή</button>`
- el.showModal();el.scrollTop=0
+ el.setAttribute('aria-label',title);el.showModal();el.scrollTop=0
 }
 
 function signal(val,low,high,done){
@@ -629,12 +635,73 @@ const legend=`<details class="guide"><summary>Πώς διαβάζω τα χρώ�
 <p>Τα ποσοστά αφορούν την ενέργεια των καταγεγραμμένων τροφίμων. Για τους υδατάνθρακες αφαιρούμε κατά προσέγγιση τις ίνες από τους συνολικούς υδατάνθρακες. Για τα κορεσμένα χρησιμοποιούμε την αναφορά του ΠΟΥ.</p>
 <p>Κανόνες της δοκιμής για τα χρώματα, χωρίς διαγνωστική σημασία. Η ενέργεια συγκρίνεται με τον στόχο πρόσληψης της ημέρας (±10%). Απόκλιση πάνω από 25% από το κοντινότερο όριο εμφανίζεται κόκκινη. Μία ημέρα δεν αρκεί για συμπέρασμα σχετικά με τη διατροφή σου.</p></details>`
 
+function readCard(title,body){
+ const box=$('learn')
+ box.setAttribute('aria-label',title)
+ box.innerHTML='<div class="row"><h2>'+escName(title)+'</h2><button class="dismiss" aria-label="Κλείσιμο" onclick="this.closest(\'dialog\').close()">×</button></div>'+body+'<button class="primary" onclick="this.closest(\'dialog\').close()">Επιστροφή</button>'
+ box.showModal();box.scrollTop=0
+}
+function portionInfo(j){
+ const x=day().list[j]
+ if(!x)return
+ const i=x.i,r=records[i],v=r.values,m=micros[i]||[],q=x.q/100
+ const line=([title,n,u])=>'<div class="row item"><span>'+title+'</span><b>'+(n==null?'—':(n*q>0&&n*q<.05?'&lt;0,05':fmt(n*q))+' '+u)+'</b></div>'
+ let html='<div class="portionHead">'+(x.w?'':escName(x.desc)+' · ≈ ')+fmt(x.q)+' '+unit(i)+'</div>'
+ if(r.source==='supp')return readCard(r.name,html+'<p>Μετράει η ποσότητα του συστατικού που κατέγραψες.</p>')
+ const main=[['Ενέργεια',v[0],'kcal'],['Πρωτεΐνη',v[1],'g'],['Υδατάνθρακες',Math.max(0,v[2]-(v[4]??0)),'g'],['Λιπαρά',v[3],'g'],['Φυτικές ίνες',v[4],'g']]
+ const small=[['Κάλιο',r.pot,'mg',3500],['Μαγνήσιο',m[4],'mg',350],['Βιταμίνη C',m[0],'mg',110],['Β9 · Φυλλικό',m[2],'μg',330],['Ασβέστιο',v[5],'mg',950],['Βιταμίνη Κ1',m[1],'μg',70],['Βιταμίνη Β12',m[3],'μg',4],['Σίδηρος',r.iron,'mg',14],['Ψευδάργυρος',r.zn,'mg',10],['Βιταμίνη D',r.vitD,'μg',15],['Βιταμίνη Α',r.vitA,'μg RAE',800]]
+ const ranked=small.filter(a=>a[1]>0).sort((a,b)=>b[1]/b[3]-a[1]/a[3])
+ const more=[['Κορεσμένα',v[6],'g'],['Αλάτι',r.salt,'g'],['Ω-3 · EPA + DHA',omega(i),'mg'],...ranked.slice(4),...small.filter(a=>a[1]===0)]
+ html+=main.map(line).join('')
+ if(ranked.length)html+='<h3>Μικροθρεπτικά</h3>'+ranked.slice(0,4).map(line).join('')
+ html+='<details><summary>Περισσότερα στοιχεία</summary>'+more.map(line).join('')+'<small>Οι υδατάνθρακες εμφανίζονται χωρίς τις φυτικές ίνες.</small></details>'
+ html+='<small>Εκτιμήσεις για αυτή τη μερίδα.'+([...small,...main,...more].some(a=>a[1]==null)?' Λείπουν τιμές. Η παύλα σημαίνει άγνωστη ποσότητα.':'')+'</small>'
+ readCard(r.name,html)
+}
+function todayTips(hour=new Date().getHours()){
+ if(date!==today()){date=today();journal()}
+ const d=day(),p=data.profile
+ if(!d.list.some(x=>records[x.i].source!=='supp'))return readCard('Η μέρα σου','<p>Κατάγραψε πρώτα κάτι που έφαγες σήμερα.</p><button class="primary" onclick="this.closest(\'dialog\').close();editor()">＋ Προσθήκη τροφίμου</button>')
+ const {protein,ca,t,kcal}=dailyRefs(d,p)
+ const early=!d.done&&hour<12,late=d.done||hour>=18
+ const cards=[],missing=[],sex=+p.sex
+ function check(name,fn,goal,u,idea,limit=false,micro=false){
+  if(!goal)return
+  let {n,partial,shown}=totals(d,fn)
+  if(n<goal&&Math.round(n*10)===Math.round(goal*10)&&!partial)shown='λίγο κάτω από '+fmt(goal)
+  const hit=limit?(name==='Αλάτι'?n>=goal:Math.round(n*10)>Math.round(goal*10)):n<goal
+  if(partial&&!limit&&hit){missing.push(name);return}
+  if(!hit)return
+  if(!limit&&n>=goal)return
+  const score=limit?3+n/goal:1-n/goal+(early&&['Φυτικές ίνες','Πρωτεΐνη','Ασβέστιο'].includes(name)?.55:0)
+  cards.push({name,micro,score,limit,idea,detail:shown+' '+u+(limit?(name==='Αλάτι'?' · κάτω από ':' · έως '):' από ')+fmt(goal)+' '+u})
+ }
+ check('Αλάτι',i=>records[i].salt,5,'g','Στο επόμενο γεύμα δοκίμασε λεμόνι και ρίγανη αντί για πρόσθετο αλάτι.',true)
+ check('Κορεσμένα',i=>foods[i][9],(d.done?kcal:t)/90,'g','Δοκίμασε ελαιόλαδο αντί για βούτυρο ή διάλεξε άπαχο κρέας.',true)
+ check('Φυτικές ίνες',i=>foods[i][7],25,'g',early?'Δοκίμασε βρώμη με αχλάδι ή ψωμί ολικής στο τοστ.':late?'Μια σαλάτα με ρεβίθια ή ένα μήλο με τη φλούδα προσφέρουν ίνες.':'Βάλε φακές ή φασόλια στο γεύμα σου. Για σνακ δοκίμασε ανάλατα στραγάλια.')
+ check('Πρωτεΐνη',i=>foods[i][4],protein,'g',early?'Δοκίμασε γιαούρτι με βρώμη ή αυγό στο τοστ.':'Συνδύασε τη σαλάτα σου με αυγό ή κοτόπουλο. Για σνακ δοκίμασε στραγγιστό γιαούρτι.')
+ check('Ασβέστιο',i=>foods[i][8],ca,'mg',early?'Συνδύασε τη βρώμη με γάλα ή γιαούρτι.':'Δοκίμασε γιαούρτι με φρούτο ή σαρδέλες με το κόκαλο.')
+ check('Ω-3 · EPA + DHA',omega,250,'mg','Όταν επιλέξεις ψάρι, δοκίμασε σαρδέλες, σκουμπρί ή σολομό.')
+ const goals=[sex?(sex===2?110:95):null,70,330,4,sex?(sex===2?350:300):null]
+ ;[['Βιταμίνη C','Συνδύασε το γεύμα σου με πιπεριά ή διάλεξε πορτοκάλι για σνακ.'],['Βιταμίνη Κ1','Δοκίμασε σπανάκι στη σαλάτα ή μπρόκολο στο γεύμα σου.'],['Β9 · Φυλλικό','Δοκίμασε σαλάτα με φακές ή σπανάκι.'],['Βιταμίνη Β12','Δοκίμασε αυγό, γιαούρτι ή ψάρι.'],['Μαγνήσιο','Δοκίμασε ανάλατα αμύγδαλα ή βρώμη με φρούτο.']].forEach(([name,idea],j)=>check(name,i=>micros[i]?.[j],goals[j],j===0||j===4?'mg':'μg',idea,false,true))
+ let used=false
+ const picks=cards.sort((a,b)=>b.score-a.score).filter(a=>!a.micro||(!used&&(used=true))).slice(0,early?2:3)
+ let html='<p>'+(d.done?'Η μέρα έκλεισε. Κράτησε τις ιδέες για αύριο.':early?'Ιδέες για το πρωί και τα επόμενα γεύματα.':late?'Με βάση όσα κατέγραψες, διάλεξε μια ιδέα για το βράδυ ή για αύριο.':'Ιδέες για το επόμενο γεύμα ή σνακ.')+'</p>'
+ if(!picks.length)html='<p>Από τα διαθέσιμα στοιχεία δεν προκύπτει συγκεκριμένη πρόταση.</p>'
+ for(const a of picks)html+='<section class="foodTip"><b>'+a.name+'</b>'+(!early||a.limit?'<small>'+a.detail+'</small>':'')+'<p>'+a.idea+'</p></section>'
+ if(missing.length)html+='<small>Λείπουν τιμές για '+missing.join(', ')+'. Δεν έγινε σύγκριση γι’ αυτά.</small>'
+ if(!protein||!ca||!sex)html+='<small>Συμπλήρωσε το προφίλ σου για περισσότερες συγκρίσεις.</small>'
+ html+='<details><summary>Πώς επιλέγονται οι ιδέες;</summary><p>Πρώτα εξετάζουμε το αλάτι και τα κορεσμένα, έπειτα πόσο απέχουν αναλογικά οι καταγραφές από τις αναφορές για ίνες, πρωτεΐνη, ασβέστιο, ω-3 και τους πέντε δείκτες μικροθρεπτικών. Από τους πέντε δείχνουμε έναν κάθε φορά. Πριν τις 12 δίνουμε έμφαση σε ίνες, πρωτεΐνη και ασβέστιο. Από τις 18 προτείνουμε ιδέες για το βράδυ. Χρησιμοποιούμε την ώρα της συσκευής. Μια ημέρα δεν δείχνει διατροφική έλλειψη.</p></details>'
+ readCard('Τι μπορώ να βελτιώσω σήμερα;',html)
+}
+
 function results(){
  const d=day(),l=d.list,g=new Set(l.map(x=>foods[x.i][10]))
- $('list').innerHTML=l.map((x,i)=>`<div class="row item"><div style="flex:1">${escName(foods[x.i][0])}<br><small>${x.w?'':x.desc+' · ≈ '}${fmt(x.q)} ${unit(x.i)}</small></div><button aria-label="Διόρθωση ${escName(foods[x.i][0])}" onclick="editor(${i})">✎</button><button aria-label="Αφαίρεση ${escName(foods[x.i][0])}" onclick="removeItem(${i})">×</button></div>`).join('')||'<p class="hint">Πρόσθεσε ό,τι έφαγες ή ήπιες, με τη σειρά που θέλεις.</p>'
+ $('list').innerHTML=l.map((x,i)=>`<div class="row item"><button type="button" class="portion" aria-haspopup="dialog" onclick="portionInfo(${i})">${escName(foods[x.i][0])}<br><small>${x.w?'':x.desc+' · ≈ '}${fmt(x.q)} ${unit(x.i)}</small></button><button aria-label="Διόρθωση ${escName(foods[x.i][0])}" onclick="editor(${i})">✎</button><button aria-label="Αφαίρεση ${escName(foods[x.i][0])}" onclick="removeItem(${i})">×</button></div>`).join('')||'<p class="hint">Πρόσθεσε ό,τι έφαγες ή ήπιες, με τη σειρά που θέλεις.</p>'
  const labels=['Ενέργεια','Πρωτεΐνη','Υδατάνθρακες','Λιπαρά','Φυτικές ίνες','Ασβέστιο','Κορεσμένα']
  movesView(d);const stats=nutrition(d,data.profile,labels)
  $('result').innerHTML=`<section class="box"><h2>${d.done?'Η εικόνα της ημέρας':'Ημέρα μέχρι τώρα'}</h2>${l.length?`<div class="stats tiles">${stats}${bonus(d)}</div><details class="guide"><summary>Στόχος, δαπάνη και χρώματα</summary>${energy(data.profile,d,"Δαπάνη ημέρας · kcal")}${legend}<small>Οι τιμές είναι ενδεικτικές. Οι μερίδες χωρίς ζύγισμα υπολογίζονται κατά προσέγγιση.</small></details><button class="primary" onclick="day().done=!day().done;save();results()">${d.done?'✓ Πλήρης ημέρα · Αναίρεση':'Ολοκλήρωσα τη σημερινή ημέρα'}</button>`:'<p class="hint">Εδώ θα βλέπεις τη σύνοψη μετά την πρώτη καταγραφή τροφίμου.</p>'+energy(data.profile,d,'Δαπάνη ημέρας · kcal')}</section>`
+ if(date===today())$('result').insertAdjacentHTML('beforeend','<button id="todayTip" aria-haspopup="dialog" onclick="todayTips()"><span aria-hidden="true">💡</span>Τι μπορώ να βελτιώσω σήμερα;</button>')
 }
 function historyView(){track('history');view.innerHTML=topbar('Ημερολόγιο')+'<button class="newDay" onclick="date=today();journal()">＋ Σήμερα</button> <button class="trendLink" onclick="weeks()">Τάσεις →</button><div class="box">'+(Object.keys(data.days).sort().reverse().map(k=>`<button class="dayrow" onclick="date='${k}';journal()"><span>${k.split('-').reverse().join('/')}</span><small>${data.days[k].list.length} τρόφιμα · ${minutes(data.days[k])}′ κίνηση · ${data.days[k].done?'Πλήρης':'Σε εξέλιξη'}</small></button>`).join('')||'Εδώ θα εμφανιστούν οι ημέρες που κατέγραψες.')+'</div>';scrollTo(0,0)}
 function weeks(span=7){track('weeks',span);
