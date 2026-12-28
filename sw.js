@@ -1,4 +1,4 @@
-const VERSION='0.28'
+const VERSION='0.29'
 const prefix='diatrofi-pwa-',cacheName=prefix+VERSION
 const files=['index.html','foods.js','manifest.webmanifest','icon-192.png','icon-512.png','plate-maskable.png','apple-touch-icon.png']
 const url=x=>new URL(x,self.registration.scope).href
