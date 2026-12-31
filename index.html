@@ -133,7 +133,7 @@ label.opt input{margin:0;flex:0 0 23px;width:23px;height:23px;accent-color:#1363
 #oilGrams[hidden]{display:none}
 @media(max-width:370px){.manual32 .fixGrid{grid-template-columns:1fr}.organ32 summary{gap:4px;font-size:13px}.body32{padding:12px}}
 </style>
-<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.33</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.34</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
 <dialog id="userGuide" aria-labelledby="guideTitle">
 <div class="guideHead"><button type="button" autofocus onclick="this.closest('dialog').close()">← Πίσω</button><h2 id="guideTitle">Βοήθεια</h2></div>
 <details><summary>Πώς διορθώνω την ετικέτα;</summary><p>Πάτησε το τρόφιμο στο ημερολόγιο και μετά «Διόρθωση από ετικέτα». Γράψε μόνο τις τιμές που θέλεις να αλλάξεις ανά 100 g ή 100 ml. Η διόρθωση μένει στη συσκευή και περιλαμβάνεται στο αντίγραφο ασφαλείας.</p></details><details><summary>Πώς προσθέτω ένα τρόφιμο;</summary>
@@ -224,7 +224,7 @@ async function checkNew(){
  const reg=await navigator.serviceWorker.getRegistration('./')
  if(!reg)throw Error()
  await reg.update()
- if(version==='0.33'){m.textContent='Έχεις την έκδοση 0.33.';return}
+ if(version==='0.34'){m.textContent='Έχεις την έκδοση 0.34.';return}
  const w=reg.installing||reg.waiting
  if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
  const timer=setTimeout(fail,15000)
@@ -345,11 +345,40 @@ function activity33(d,p){
 }
 function score33(days,k){
  const n=days.length,total=days.reduce((s,d)=>s+d[k],0)
- if(k==='strong')return Math.min(days.some(d=>d.weights)?1:.65,total/Math.ceil(2*n/7))
  // Split between regularity and capped daily effort.
  return .35*days.filter(d=>d[k]>=.35).length/n+.65*total/n
 }
 function grade33(x){return x>=.85?0:x>=.65?1:x>=.4?2:3}
+
+// Educational points for habits. Keep each sport separate, with one shared work bucket.
+function muscleDay34(d,p){
+ const r=routine33(d,p), bouts=[]
+ let work=0
+ for(const a of acts(d)){
+  const t=a.type,kind=t>=12?Math.floor((t-12)/5):[0,0,2,5,-1,1,1,3,7,6,4,4][t]
+  const j=t>=12?(t-12)%5+1:t===10?1:t===11?5:3
+  if([1,2,3,5].includes(kind))bouts.push([kind,j,a.min])
+  if(kind===4&&j>=4||kind===6&&j===5)work+=a.min
+ }
+ work=Math.max(work,+r.work>=4?60*(+r.hours||0):0)
+ if(work)bouts.push([4,4,work])
+ return {bouts,rest34:r.sleep==null&&r.awake==null?null:sleepHours(r)>=7}
+}
+function muscle34(days,span){
+ const limit=100*span/7, rates=[0,.2,.4,.7,1,1]
+ const all=days.flatMap(d=>d.bouts).sort((a,b)=>b[1]-a[1])
+ let points=0
+ // Strongest minutes first so more light activity can never lower the score.
+ for(const [kind,max] of [[5,65],[4,50],[3,30],[2,25],[1,20]]){
+  let left=limit
+  for(const [k,j,m] of all)if(k===kind&&left>0){
+   const used=Math.min(m,left)
+   points+=max*rates[j]*used/limit
+   left-=used
+  }
+ }
+ return Math.min(65,points)
+}
 
 function body32(entries,span,min){
  const p=data.profile,n=entries.length
@@ -361,53 +390,66 @@ function body32(entries,span,min){
   const plants=new Set(d.list.filter(x=>['Λαχανικά','Φρούτα','Όσπρια','Ξηροί καρποί','Σπόροι'].includes(records[x.i].group)&&x.q>=records[x.i].base/4).map(x=>plainFood(records[x.i].name).split(' ')[0]))
   const drink=d.list.filter(x=>x.i>=1029&&x.i<=1045&&x.i!==1039)
   const sex=+p.sex
-  return {salt:under(6),sat:under(3),fib:present(4),ca:present(5),pro:present(0),...activity33(d,p),b:micro(3,4),mg:micro(4,sex?(sex===2?350:300):0),c:micro(0,sex?(sex===2?110:95):0),plants:plants.size>=3,drink,sober:!drink.length,soda:!d.list.some(x=>[1020,1021,1024].includes(x.i))}
+  return {salt:under(6),sat:under(3),fib:present(4),ca:present(5),pro:present(0),...activity33(d,p),...muscleDay34(d,p),b:micro(3,4),mg:micro(4,sex?(sex===2?350:300):0),c:micro(0,sex?(sex===2?110:95):0),plants:plants.size>=3,drink,sober:!drink.length,soda:!d.list.some(x=>[1020,1021,1024].includes(x.i))}
  })
  const count=k=>days.filter(d=>d[k]).length
  const drank=days.filter(d=>d.drink.length)
  const byDrink=new Map()
  for(const {drink} of drank)for(const x of drink)byDrink.set(x.i,(byDrink.get(x.i)||0)+x.q)
- const names={salt:'Αλάτι κάτω από το όριο',sat:'Κορεσμένα εντός ορίου',fib:'Στόχος φυτικών ινών',ca:'Στόχος ασβεστίου',pro:'Στόχος πρωτεΐνης',walk:'Περπάτημα, τρέξιμο, χορός ή βάρη',strong:'Βάρη',move:'Κίνηση',b:'Στόχος Β12',mg:'Στόχος μαγνησίου',c:'Στόχος βιταμίνης C',plants:'Τουλάχιστον 3 διαφορετικές φυτικές τροφές',sober:'Χωρίς καταγραφή αλκοόλ',soda:'Χωρίς καταγραφή ζαχαρούχου κόλα, λεμονάδας ή τσαγιού'}
+ const names={salt:'Αλάτι κάτω από το όριο',sat:'Κορεσμένα εντός ορίου',fib:'Στόχος φυτικών ινών',ca:'Στόχος ασβεστίου',pro:'Στόχος πρωτεΐνης',walk:'Περπάτημα, τρέξιμο, χορός ή βάρη',rest34:'Ύπνος τουλάχιστον 7 ωρών',move:'Κίνηση',b:'Στόχος Β12',mg:'Στόχος μαγνησίου',c:'Στόχος βιταμίνης C',plants:'Τουλάχιστον 3 διαφορετικές φυτικές τροφές',sober:'Χωρίς καταγραφή αλκοόλ',soda:'Χωρίς καταγραφή ζαχαρούχου κόλα, λεμονάδας ή τσαγιού'}
  const sections=[
  ['❤️','Καρδιά',['salt','sat','fib','move'],'Σύγκρινε το αλάτι στις ετικέτες και προτίμησε ανάλατους ξηρούς καρπούς.'],
  ['🦴','Οστά',['ca','walk','pro'],'Συνδύασε τροφές με ασβέστιο, όπως το γιαούρτι, με τακτικό περπάτημα.'],
- ['💪','Μύες',['pro','strong'],'Δοκίμασε ασκήσεις ενδυνάμωσης που ταιριάζουν στις δυνατότητές σου.'],
+ ['💪','Μύες',['pro','strong','rest34'],'Δοκίμασε ασκήσεις ενδυνάμωσης που ταιριάζουν στις δυνατότητές σου.'],
  ['🧠','Εγκέφαλος',['move','plants'],'Δοκίμασε έναν περίπατο και περισσότερη ποικιλία σε φρούτα και λαχανικά.'],
  ['⚡','Νεύρα',['b','mg'],'Για Β12 δοκίμασε αυγό ή γιαούρτι. Για μαγνήσιο δοκίμασε αμύγδαλα.'],
  ['🛡️','Ανοσοποιητικό',['pro','c','plants'],'Συνδύασε φακές με πιπεριά και λεμόνι.'],
  ['🦠','Έντερο',['fib','plants'],'Δοκίμασε όσπρια, λαχανικά και δημητριακά ολικής μέσα στην εβδομάδα.'],
  [liver32,'Ήπαρ',['sober','soda','move'],'Δοκίμασε νερό με λεμόνι αντί για ποτό ή αναψυκτικό με ζάχαρη.']]
  return '<section class="box body32"><h2>Πώς υποστήριξα το σώμα μου;</h2><small>Οι ενδείξεις αφορούν τις συνήθειες που κατέγραψες σε '+n+' ημέρες. Δεν μετρούν την υγεία των οργάνων.</small>'+sections.map(([icon,name,keys,tip])=>{
- let scores=[],details=[]
+ const muscle=keys.includes('strong'),details=[]
+ let sum=0,weight=0,reliable=0
+ function add(value,valid=n,w=1){
+  if(valid>=Math.ceil(n/2))reliable++
+  if(valid){sum+=value*w;weight+=w}
+ }
  for(const k of keys){
-  if(['move','walk','strong'].includes(k)){
-   scores.push(score33(days,k))
+  if(k==='strong'){
+   const points=muscle34(days,span)
+   add(points/65,n,65)
+   for(const [title,lift] of [['Ενδυνάμωση',true],['Άλλη σωματική δραστηριότητα',false]]){
+    const mins=days.map(d=>d.bouts.reduce((s,[kind,j,m])=>s+((kind===5)===lift?m:0),0))
+    details.push(title+' · '+mins.filter(Boolean).length+' / '+n+' ημέρες · '+fmt(mins.reduce((a,b)=>a+b,0))+' λεπτά')
+   }
+   continue
+  }
+  if(['move','walk'].includes(k)){
+   add(score33(days,k))
    const line=(t,key)=>details.push(t+' · '+count(key)+' / '+n+' ημέρες')
    if(k==='move')details.push('Δραστηριότητες · '+count('minutes')+' / '+n+' ημέρες · '+days.reduce((s,d)=>s+d.minutes,0)+' λεπτά')
    if(k==='walk')line('Τρέξιμο','running')
-   if(k==='strong')line('Βάρη','weights')
    if(count('work'))line('Ενεργή εργασία στη ρουτίνα','work')
    if(count('heavy'))line('Από αυτές, με ένταση 4–5','heavy')
    if(count('agri'))line('Αγροτικές εργασίες','agri')
-   if(k!=='strong'&&count('steps'))line('Βήματα ρουτίνας','steps')
+   if(count('steps'))line('Βήματα ρουτίνας','steps')
    if(k==='walk'&&count('standing'))line('Ορθοστασία','standing')
    if(k==='walk'&&count('impact'))line('Περπάτημα ή χορός','impact')
    continue
   }
   const valid=days.filter(d=>d[k]!=null).length,hit=count(k)
   details.push(names[k]+' · '+(valid?hit+' / '+valid+' ημέρες':'χωρίς στοιχεία'))
-  if(valid>=Math.ceil(n/2))scores.push(Math.min(1,hit/(k==='strong'?Math.ceil(2*n/7):valid)))
+  add(valid?hit/valid:0,valid,muscle?(k==='pro'?25:10):1)
  }
  if(keys.includes('salt')&&count('sweaty'))details.push('Πολύωρη εφίδρωση · '+count('sweaty')+' ημέρες. Το όριο αλατιού παραμένει ίδιο.')
- const avg=scores.reduce((a,b)=>a+b,0)/keys.length
- let idx=scores.length<keys.length?4:grade33(avg)
+ const avg=weight?sum/weight:0
+ let idx=reliable<Math.ceil(keys.length*2/3)?4:grade33(avg+1e-10)
  if(keys.includes('sober')){
   if(drank.length>Math.ceil(n/7))idx=Math.max(idx,2)
   details.push('Αλκοόλ · '+drank.length+' ημέρες',...[...byDrink].map(([i,q])=>escName(records[i].name)+' · '+fmt(q)+' '+unit(i)))
   if(drank.length)details.push('Μεγαλύτερος ημερήσιος όγκος ποτών · '+fmt(Math.max(...drank.map(d=>d.drink.reduce((s,x)=>s+x.q,0))))+' ml. Ο όγκος ποτού δεν είναι ποσότητα καθαρού αλκοόλ.')
  }
  return `<details class="organ32"><summary><span>${icon}</span><b>${name}</b><span>${['Άριστα','Καλά','Μέτρια','Χρειάζεται βελτίωση','Χωρίς αξιολόγηση'][idx]}</span><i style="background:${['#08784a','#86c74a','#df8417','#d13a3e','#868b88'][idx]}"></i></summary><div>${details.join('<br>')}<p><b>Ιδέα</b> · ${tip}</p></div></details>`
- }).join('')+'<details class="guide"><summary>Πώς βγαίνει το χρώμα;</summary><p>Τα χρώματα περιγράφουν τις καταγεγραμμένες συνήθειες. Κάθε κριτήριο μετρά εξίσου. Το γκρι δείχνει ότι για κάποιο κριτήριο έχουμε στοιχεία για λιγότερες από τις μισές πλήρεις ημέρες.</p><p>Η κίνηση μετρά ανάλογα με το είδος, τη συχνότητα, την ένταση και τη διάρκεια, με ημερήσιο πλαφόν. Μετρά η ρουτίνα της ημέρας ή, αν λείπει, το προφίλ. Για βήματα, εργασία και κινήσεις μέσα στη ρουτίνα κρατάμε τη μεγαλύτερη συμβολή ανά κριτήριο. Το ίδιο ισχύει όταν καταγράφεις χωριστά αγροτική εργασία και έχεις ενεργή δουλειά στο προφίλ.</p><p>Για τα οστά το τρέξιμο έχει μεγαλύτερο βάρος από το περπάτημα. Η ορθοστασία έχει μικρή συμβολή. Για τους μυς η απαιτητική δουλειά μετρά εν μέρει. Για το «Άριστα» χρειάζεται και καταγραφή ενδυνάμωσης.</p><p>Για την ποικιλία μετρούν φρούτα, λαχανικά, όσπρια, σπόροι και ξηροί καρποί από ¼ μερίδας. Στο ήπαρ το αλκοόλ επηρεάζει το χρώμα ανάλογα με τη συχνότητα. Αν οι ημέρες με ποτό ξεπερνούν τη μία ανά επτά καταγραφές (με στρογγυλοποίηση προς τα πάνω), δεν δίνουμε πράσινο. Αυτό δεν ορίζει ασφαλή ποσότητα. Αναγνωρίζονται τα αντίστοιχα ποτά της βάσης, όχι δικές σου συνταγές.</p><p>Πηγές για τις συνήθειες · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Διατροφή</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/alcohol">Αλκοόλ</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.bonehealthandosteoporosis.org/patients/treatment/exercisesafe-movement/">Οστά</a> · <a target="_blank" rel="noopener noreferrer" href="https://ods.od.nih.gov/factsheets/list-all/">Μικροθρεπτικά</a>. Τα χρώματα είναι επιλογή της εφαρμογής.</p></details></section>'
+ }).join('')+'<details class="guide"><summary>Πώς βγαίνει το χρώμα;</summary><p>Τα χρώματα περιγράφουν τις καταγεγραμμένες συνήθειες. Για να δεις χρώμα χρειάζονται στοιχεία για τουλάχιστον τα δύο τρίτα των κριτηρίων στις μισές ή περισσότερες πλήρεις ημέρες. Κάθε κριτήριο μετρά στις ημέρες που έχει στοιχεία.</p><p>Για τους μύες μετρούν η άσκηση (65%), η πρωτεΐνη (25%) και ο ύπνος (10%). Ο ύπνος και η εργασία προκύπτουν από τη ρουτίνα της ημέρας ή το προφίλ. Η βαριά δουλειά μετρά μία φορά.</p><p>Μετρούν έως 100 λεπτά ανά είδος την εβδομάδα, πρώτα τα πιο έντονα. Στις 30 ημέρες το όριο αυξάνεται αναλογικά. Εκτός από την ενδυνάμωση μετρούν η βαριά εργασία, το κολύμπι, το ποδήλατο και το τρέξιμο. Οι συντελεστές είναι ενδεικτικοί.</p><p>Για τα οστά το τρέξιμο έχει μεγαλύτερο βάρος από το περπάτημα. Η ορθοστασία έχει μικρή συμβολή.</p><p>Για την ποικιλία μετρούν φρούτα, λαχανικά, όσπρια, σπόροι και ξηροί καρποί από ¼ μερίδας. Στο ήπαρ το αλκοόλ επηρεάζει το χρώμα ανάλογα με τη συχνότητα. Αν οι ημέρες με ποτό ξεπερνούν τη μία ανά επτά καταγραφές (με στρογγυλοποίηση προς τα πάνω), δεν δίνουμε πράσινο. Αυτό δεν ορίζει ασφαλή ποσότητα. Αναγνωρίζονται τα αντίστοιχα ποτά της βάσης, όχι δικές σου συνταγές.</p><p>Πηγές για τις συνήθειες · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Διατροφή</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/alcohol">Αλκοόλ</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.bonehealthandosteoporosis.org/patients/treatment/exercisesafe-movement/">Οστά</a> · <a target="_blank" rel="noopener noreferrer" href="https://ods.od.nih.gov/factsheets/list-all/">Μικροθρεπτικά</a>. Τα χρώματα είναι επιλογή της εφαρμογής.</p></details></section>'
 }
 
 const plainFood=t=>t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/(χοιριν|μοσχαρισι|αρνισι|κατσικισι|βοδιν)[οηασ]σ?(?= |$)/g,'$1')
@@ -1164,7 +1206,7 @@ function renderChart(title,values){
  if(values.some(a=>a?.v>200))notes.push('↑ Η μπάρα σταματά στο 200%. Πάνω της βλέπεις το πραγματικό ποσοστό.')
  if(values.some(a=>a?.partial))notes.push('≥: λείπουν τιμές, το ποσοστό μπορεί να είναι μεγαλύτερο.')
  if(values.some(a=>a?.count!=null&&a.count<a.total))notes.push('Όπου λείπουν στοιχεία, ο μέσος όρος βασίζεται στις ημέρες με διαθέσιμη τιμή.')
- return '<section class="box nutrChart"><h2>'+title+'</h2>'+svg+'<div class="chartKey"><i></i>Επιθυμητές χαμηλές τιμές</div>'+ (notes.length?'<small class="chartNote">'+notes.join(' ')+'</small>':'')+'<details class="guide"><summary>Πώς υπολογίζονται τα ποσοστά;</summary><p>Η διακεκομμένη γραμμή είναι το 100% της αναφοράς. Για υδατάνθρακες και συνολικά λιπαρά το 100% είναι ο προσωπικός στόχος ή το πάνω άκρο του αυτόματου εύρους. Για κορεσμένα και αλάτι είναι τα ενεργά όρια. Για τα μικροθρεπτικά είναι οι πέντε στόχοι. Η παύλα σημαίνει άγνωστη τιμή.</p></details></section>'
+ return '<section class="box nutrChart"><h2>'+title+'</h2>'+svg+'<div class="chartKey"><i></i>Επιθυμητές χαμηλές τιμές</div><details class="guide"><summary>Πώς υπολογίζονται τα ποσοστά;</summary>'+ (notes.length?'<p>'+notes.join(' ')+'</p>':'')+'<p>Η διακεκομμένη γραμμή είναι το 100% της αναφοράς. Για υδατάνθρακες και συνολικά λιπαρά το 100% είναι ο προσωπικός στόχος ή το πάνω άκρο του αυτόματου εύρους. Για κορεσμένα και αλάτι είναι τα ενεργά όρια. Για τα μικροθρεπτικά είναι οι πέντε στόχοι. Η παύλα σημαίνει άγνωστη τιμή.</p></details></section>'
 }
 function results(){
  const d=day(),l=d.list,g=new Set(l.map(x=>foods[x.i][10]))
