@@ -125,7 +125,7 @@ label.opt input{margin:0;flex:0 0 23px;width:23px;height:23px;accent-color:#1363
 .organ32 summary::-webkit-details-marker{display:none}
 .organ32 summary:after{content:'▸'}.organ32[open] summary:after{content:'▾'}
 .organ32 summary span:first-child{font-size:1.25em;display:flex}
-.organ32 summary span:nth-child(3){font-size:.9em;font-weight:500;max-width:6em;text-align:right}
+.organ32 summary span:nth-child(3){font-size:.9em;font-weight:500;max-width:6.4em;text-align:right;line-height:1.2}
 .organ32 summary b{overflow-wrap:anywhere}
 .organ32 i{width:12px;height:12px;border-radius:50%}
 .organ32>div{background:#e5f1e7;border-radius:14px;padding:14px;font-size:.94em;margin-bottom:10px}
@@ -133,7 +133,7 @@ label.opt input{margin:0;flex:0 0 23px;width:23px;height:23px;accent-color:#1363
 #oilGrams[hidden]{display:none}
 @media(max-width:370px){.manual32 .fixGrid{grid-template-columns:1fr}.organ32 summary{gap:4px;font-size:13px}.body32{padding:12px}}
 </style>
-<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.32</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
+<dialog id="welcome" aria-labelledby="welcomeTitle"><img src="./icon-192.png" alt="" width="78" height="78"><h2 id="welcomeTitle">Μαθαίνω να τρέφομαι</h2><p>Θέλεις να εγκαταστήσεις την εφαρμογή για να την ανοίγεις από το εικονίδιό της και χωρίς Internet;</p><button class="primary" id="startInstall">Εγκατάσταση</button><button id="later">Συνέχεια χωρίς εγκατάσταση</button></dialog><main><header>◉ &nbsp; Μαθαίνω &amp; Εξασκούμαι <span>Έκδοση 0.33</span></header><div id="view"></div><div id="warning"></div><footer><small id="offlineNotice"></small><button type="button" id="openGuide" aria-haspopup="dialog" onclick="openGuideDialog()">ⓘ Βοήθεια</button>
 <dialog id="userGuide" aria-labelledby="guideTitle">
 <div class="guideHead"><button type="button" autofocus onclick="this.closest('dialog').close()">← Πίσω</button><h2 id="guideTitle">Βοήθεια</h2></div>
 <details><summary>Πώς διορθώνω την ετικέτα;</summary><p>Πάτησε το τρόφιμο στο ημερολόγιο και μετά «Διόρθωση από ετικέτα». Γράψε μόνο τις τιμές που θέλεις να αλλάξεις ανά 100 g ή 100 ml. Η διόρθωση μένει στη συσκευή και περιλαμβάνεται στο αντίγραφο ασφαλείας.</p></details><details><summary>Πώς προσθέτω ένα τρόφιμο;</summary>
@@ -224,7 +224,7 @@ async function checkNew(){
  const reg=await navigator.serviceWorker.getRegistration('./')
  if(!reg)throw Error()
  await reg.update()
- if(version==='0.32'){m.textContent='Έχεις την έκδοση 0.32.';return}
+ if(version==='0.33'){m.textContent='Έχεις την έκδοση 0.33.';return}
  const w=reg.installing||reg.waiting
  if(w&&w.state!=='activated')await new Promise((ok,fail)=>{
  const timer=setTimeout(fail,15000)
@@ -301,6 +301,56 @@ function dayGoals32(d){
  return 'Στόχοι ημέρας · kcal '+v(t)+', πρωτεΐνη g '+v(protein)+', υδατάνθρακες g '+macro('Carb',.45/4,.60/4)+', λιπαρά g '+macro('Fat',.20/9,.35/9)+', ίνες g '+v(+p.Fib||25)+', ασβέστιο mg '+v(ca)+', κάλιο mg '+v(+p.Pot||3500)+', EPA+DHA mg '+v(+p.EPA||250)+'. Όρια · αλάτι κάτω από '+v(+p.Salt||5)+' g, κορεσμένα έως '+v(+p.Sat||t/90)+' g.'
 }
 const liver32='<svg aria-hidden="true" viewBox="0 0 42 36" width="28" height="26"><path fill="#9a4037" d="M2 25C1 12 7 4 18 4c7 0 11 4 21 3 3 1 1 6-4 9l-10 5C17 23 14 32 6 32c-3 0-4-3-4-7Z"/><path stroke="#f7b487" stroke-width="2" fill="none" d="M23 5q-4 9 2 16M7 16q3-8 10-8"/><path fill="#62815a" d="M20 24q-2 7-6 5-2-2 6-5"/></svg>'
+const sweatLabels=['Καθόλου','Λίγο','Αρκετά','Πολύ']
+function sweatNote(d){
+ const minutes=acts(d).filter(a=>a.sweat>=2).reduce((s,a)=>s+a.min,0)
+ return minutes>=180?'<p class="hint"><b>Ιδρώτας και αλάτι</b><br>Δήλωσες αρκετό ή πολύ ιδρώτα για '+minutes+' λεπτά συνολικά. Σε πολύωρη εφίδρωση μπορεί να χρειαστεί αναπλήρωση υγρών και ηλεκτρολυτών. Το όριο αλατιού μένει ίδιο.</p>':''
+}
+function routine33(d,p){return {...p,...d.priorRoutine,...d.routine}}
+function farm33(t){return t===10||t===11||(t>=32&&t<=36)}
+function workDay33(){
+ const r=routine33(day(),data.profile)
+ return +r.hours>0&&+r.work>=2
+}
+function selectKind33(){
+ $('extra').checked=!(farm33(moveType())&&workDay33())
+ changeKind()
+}
+// Educational activity credits, not kcal or an estimate of medical risk.
+// Use the strongest overlapping signal in each domain. Add only explicitly extra work.
+function activity33(d,p){
+ const r=routine33(d,p),hours=+r.hours||0,w=+r.work||0,steps=+r.steps||0
+ const cap=x=>Math.min(1,Math.max(0,x))
+ const job=(h,j)=>[cap(h/4)*[0,0,.12,.43,.75,1][j],cap(h/4)*[0,0,.08,.28,.58,.82][j],cap(h/3)*[0,0,.03,.16,.37,.54][j]]
+ const base=job(hours,w),routine=[0,0,0],added=[0,0,0],farm=[0,0,0]
+ base[0]=Math.max(base[0],.65*cap(steps/8000))
+ base[1]=Math.max(base[1],.6*cap(steps/8000),.08*cap((+r.stand||0)/5))
+ let impact=false,running=false,weights=false,agri=false
+ for(const a of acts(d)){
+  const t=a.type,m=a.min,met=types[t][1],kind=t>=12?Math.floor((t-12)/5):[0,0,2,5,-1,1,1,3,7,6,4,4][t]
+  const j=t>=12?(t-12)%5+1:t===10?1:t===11?5:3
+  const walk=kind===0,run=kind===1,lift=kind===5,dance=kind===7
+  impact||=walk||dance;running||=run;weights||=lift
+  const intensity=met>=6?1.6:met>=3?1:.45
+  let v=[m*intensity/30,m*(run?1/18:lift?1/35:dance?1/40:walk?1/60:0)*(.7+.1*j),lift?m/24*(.7+.1*j):0]
+  if(farm33(t)||kind===6){
+   agri||=farm33(t)
+   v=job(m/60,kind===6?Math.max(1,j-1):j)
+  }
+  const into=!a.extra?routine:farm33(t)&&hours&&w>=2?farm:added
+  v.forEach((v,i)=>into[i]+=v)
+ }
+ const [move,walk,strong]=base.map((v,i)=>cap(Math.max(v,routine[i]+farm[i])+added[i]))
+ return {move,walk,strong,impact,running,weights,agri,work:hours>0&&w>=2,heavy:hours>0&&w>=4,steps:steps>0,standing:+r.stand>0,minutes:minutes(d),sweaty:!!sweatNote(d)}
+}
+function score33(days,k){
+ const n=days.length,total=days.reduce((s,d)=>s+d[k],0)
+ if(k==='strong')return Math.min(days.some(d=>d.weights)?1:.65,total/Math.ceil(2*n/7))
+ // Split between regularity and capped daily effort.
+ return .35*days.filter(d=>d[k]>=.35).length/n+.65*total/n
+}
+function grade33(x){return x>=.85?0:x>=.65?1:x>=.4?2:3}
+
 function body32(entries,span,min){
  const p=data.profile,n=entries.length
  if(n<min)return ''
@@ -308,11 +358,10 @@ function body32(entries,span,min){
   const a=chartData(d,p,k),present=j=>a[j]&&(!a[j].partial||a[j].v>=100)?a[j].v>=100:null
   const under=j=>!a[j]?null:(j===6?a[j].v>=100:a[j].v>100)?false:a[j].partial?null:true
   const micro=(j,r)=>{const t=totals(d,i=>micros[i]?.[j]);return !r?null:t.n>=r?true:t.partial?null:false}
-  const move=re=>acts(d).some(x=>x.min>0&&re.test(types[x.type][0]))
   const plants=new Set(d.list.filter(x=>['Λαχανικά','Φρούτα','Όσπρια','Ξηροί καρποί','Σπόροι'].includes(records[x.i].group)&&x.q>=records[x.i].base/4).map(x=>plainFood(records[x.i].name).split(' ')[0]))
   const drink=d.list.filter(x=>x.i>=1029&&x.i<=1045&&x.i!==1039)
   const sex=+p.sex
-  return {salt:under(6),sat:under(3),fib:present(4),ca:present(5),pro:present(0),walk:move(/^(Περπάτημα|Γρήγορο περπάτημα|Τρέξιμο|Τζόγκινγκ|Χορός|Βάρη)/),strong:move(/^Βάρη/),minutes:minutes(d),move:minutes(d)>0,b:micro(3,4),mg:micro(4,sex?(sex===2?350:300):0),c:micro(0,sex?(sex===2?110:95):0),plants:plants.size>=3,drink,sober:!drink.length,soda:!d.list.some(x=>[1020,1021,1024].includes(x.i))}
+  return {salt:under(6),sat:under(3),fib:present(4),ca:present(5),pro:present(0),...activity33(d,p),b:micro(3,4),mg:micro(4,sex?(sex===2?350:300):0),c:micro(0,sex?(sex===2?110:95):0),plants:plants.size>=3,drink,sober:!drink.length,soda:!d.list.some(x=>[1020,1021,1024].includes(x.i))}
  })
  const count=k=>days.filter(d=>d[k]).length
  const drank=days.filter(d=>d.drink.length)
@@ -331,20 +380,34 @@ function body32(entries,span,min){
  return '<section class="box body32"><h2>Πώς υποστήριξα το σώμα μου;</h2><small>Οι ενδείξεις αφορούν τις συνήθειες που κατέγραψες σε '+n+' ημέρες. Δεν μετρούν την υγεία των οργάνων.</small>'+sections.map(([icon,name,keys,tip])=>{
  let scores=[],details=[]
  for(const k of keys){
+  if(['move','walk','strong'].includes(k)){
+   scores.push(score33(days,k))
+   const line=(t,key)=>details.push(t+' · '+count(key)+' / '+n+' ημέρες')
+   if(k==='move')details.push('Δραστηριότητες · '+count('minutes')+' / '+n+' ημέρες · '+days.reduce((s,d)=>s+d.minutes,0)+' λεπτά')
+   if(k==='walk')line('Τρέξιμο','running')
+   if(k==='strong')line('Βάρη','weights')
+   if(count('work'))line('Ενεργή εργασία στη ρουτίνα','work')
+   if(count('heavy'))line('Από αυτές, με ένταση 4–5','heavy')
+   if(count('agri'))line('Αγροτικές εργασίες','agri')
+   if(k!=='strong'&&count('steps'))line('Βήματα ρουτίνας','steps')
+   if(k==='walk'&&count('standing'))line('Ορθοστασία','standing')
+   if(k==='walk'&&count('impact'))line('Περπάτημα ή χορός','impact')
+   continue
+  }
   const valid=days.filter(d=>d[k]!=null).length,hit=count(k)
   details.push(names[k]+' · '+(valid?hit+' / '+valid+' ημέρες':'χωρίς στοιχεία'))
   if(valid>=Math.ceil(n/2))scores.push(Math.min(1,hit/(k==='strong'?Math.ceil(2*n/7):valid)))
  }
- if(keys.includes('move'))details.push('Συνολική κίνηση · '+days.reduce((a,d)=>a+d.minutes,0)+' λεπτά')
+ if(keys.includes('salt')&&count('sweaty'))details.push('Πολύωρη εφίδρωση · '+count('sweaty')+' ημέρες. Το όριο αλατιού παραμένει ίδιο.')
  const avg=scores.reduce((a,b)=>a+b,0)/keys.length
- let idx=scores.length<keys.length?3:avg>=.75&&Math.min(...scores)>=.5?0:avg>=.45?1:2
+ let idx=scores.length<keys.length?4:grade33(avg)
  if(keys.includes('sober')){
-  if(drank.length>Math.ceil(n/7))idx=Math.max(idx,1)
+  if(drank.length>Math.ceil(n/7))idx=Math.max(idx,2)
   details.push('Αλκοόλ · '+drank.length+' ημέρες',...[...byDrink].map(([i,q])=>escName(records[i].name)+' · '+fmt(q)+' '+unit(i)))
   if(drank.length)details.push('Μεγαλύτερος ημερήσιος όγκος ποτών · '+fmt(Math.max(...drank.map(d=>d.drink.reduce((s,x)=>s+x.q,0))))+' ml. Ο όγκος ποτού δεν είναι ποσότητα καθαρού αλκοόλ.')
  }
- return `<details class="organ32"><summary><span>${icon}</span><b>${name}</b><span>${['Άριστα','Μέτρια','Όχι καλά','Ελλιπή στοιχεία'][idx]}</span><i style="background:${['#198455','#df8417','#d13a3e','#868b88'][idx]}"></i></summary><div>${details.join('<br>')}<p><b>Ιδέα</b> · ${tip}</p></div></details>`
- }).join('')+'<details class="guide"><summary>Πώς βγαίνει το χρώμα;</summary><p>Ενδεικτικός εκπαιδευτικός κανόνας. Σε κάθε γραμμή μετράμε πόσο συχνά πέτυχες κάθε κριτήριο και παίρνουμε τον μέσο όρο. Πράσινο από 75% με κάθε κριτήριο τουλάχιστον στο μισό, πορτοκαλί από 45%, αλλιώς κόκκινο. Γκρι όταν για κάποιο κριτήριο γνωρίζουμε λιγότερες από τις μισές ημέρες.</p><p>Για τα βάρη συγκρίνουμε με δύο ημέρες ανά επτά πλήρεις καταγραφές, με στρογγυλοποίηση προς τα πάνω. Η κίνηση μετρά όταν έχει δηλωθεί δραστηριότητα. Για την ποικιλία μετρούν φρούτα, λαχανικά, όσπρια, σπόροι και ξηροί καρποί από ¼ μερίδας. Στο ήπαρ το αλκοόλ επηρεάζει το χρώμα ανάλογα με τη συχνότητα. Αν οι ημέρες με ποτό ξεπερνούν τη μία ανά επτά καταγραφές (με στρογγυλοποίηση προς τα πάνω), δεν δίνουμε πράσινο. Αυτό δεν ορίζει ασφαλή ποσότητα. Αναγνωρίζονται τα αντίστοιχα ποτά της βάσης, όχι δικές σου συνταγές.</p><p>Πηγές για τις συνήθειες · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Διατροφή</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/alcohol">Αλκοόλ</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.bonehealthandosteoporosis.org/patients/treatment/exercisesafe-movement/">Οστά</a> · <a target="_blank" rel="noopener noreferrer" href="https://ods.od.nih.gov/factsheets/list-all/">Μικροθρεπτικά</a>. Τα χρώματα είναι επιλογή της εφαρμογής.</p></details></section>'
+ return `<details class="organ32"><summary><span>${icon}</span><b>${name}</b><span>${['Άριστα','Καλά','Μέτρια','Χρειάζεται βελτίωση','Χωρίς αξιολόγηση'][idx]}</span><i style="background:${['#08784a','#86c74a','#df8417','#d13a3e','#868b88'][idx]}"></i></summary><div>${details.join('<br>')}<p><b>Ιδέα</b> · ${tip}</p></div></details>`
+ }).join('')+'<details class="guide"><summary>Πώς βγαίνει το χρώμα;</summary><p>Τα χρώματα περιγράφουν τις καταγεγραμμένες συνήθειες. Κάθε κριτήριο μετρά εξίσου. Το γκρι δείχνει ότι για κάποιο κριτήριο έχουμε στοιχεία για λιγότερες από τις μισές πλήρεις ημέρες.</p><p>Η κίνηση μετρά ανάλογα με το είδος, τη συχνότητα, την ένταση και τη διάρκεια, με ημερήσιο πλαφόν. Μετρά η ρουτίνα της ημέρας ή, αν λείπει, το προφίλ. Για βήματα, εργασία και κινήσεις μέσα στη ρουτίνα κρατάμε τη μεγαλύτερη συμβολή ανά κριτήριο. Το ίδιο ισχύει όταν καταγράφεις χωριστά αγροτική εργασία και έχεις ενεργή δουλειά στο προφίλ.</p><p>Για τα οστά το τρέξιμο έχει μεγαλύτερο βάρος από το περπάτημα. Η ορθοστασία έχει μικρή συμβολή. Για τους μυς η απαιτητική δουλειά μετρά εν μέρει. Για το «Άριστα» χρειάζεται και καταγραφή ενδυνάμωσης.</p><p>Για την ποικιλία μετρούν φρούτα, λαχανικά, όσπρια, σπόροι και ξηροί καρποί από ¼ μερίδας. Στο ήπαρ το αλκοόλ επηρεάζει το χρώμα ανάλογα με τη συχνότητα. Αν οι ημέρες με ποτό ξεπερνούν τη μία ανά επτά καταγραφές (με στρογγυλοποίηση προς τα πάνω), δεν δίνουμε πράσινο. Αυτό δεν ορίζει ασφαλή ποσότητα. Αναγνωρίζονται τα αντίστοιχα ποτά της βάσης, όχι δικές σου συνταγές.</p><p>Πηγές για τις συνήθειες · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Διατροφή</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.who.int/news-room/fact-sheets/detail/alcohol">Αλκοόλ</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.bonehealthandosteoporosis.org/patients/treatment/exercisesafe-movement/">Οστά</a> · <a target="_blank" rel="noopener noreferrer" href="https://ods.od.nih.gov/factsheets/list-all/">Μικροθρεπτικά</a>. Τα χρώματα είναι επιλογή της εφαρμογής.</p></details></section>'
 }
 
 const plainFood=t=>t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/(χοιριν|μοσχαρισι|αρνισι|κατσικισι|βοδιν)[οηασ]σ?(?= |$)/g,'$1')
@@ -667,7 +730,7 @@ function extras(d,id){
  else if(d.done&&!salt&&!partial){color='amber';msg='Κάτω από την αναφορά'}
  const gaps=salt&&partial?d.list.map((x,j)=>({x,j})).filter(({x})=>f(ix(x))==null).filter(({x},n,a)=>a.findIndex(v=>v.x.i===x.i)===n).map(({x,j})=>'<button class="fixBtn" onclick="portionInfo('+j+')">'+escName(foods[x.i][0])+' ›</button>').join(''):''
  const info=salt?'Για ενήλικες ο ΠΟΥ προτείνει λιγότερα από 5 g αλάτι την ημέρα. Υπολογίζουμε το ισοδύναμο αλατιού από νάτριο (× 2,5) με στοιχεία USDA ή από την ετικέτα. Το αλάτι που προσθέτεις στο πιάτο καταγράφεται χωριστά. Οι συνταγές και οι μάρκες διαφέρουν. Αν η συνταγή δεν περιλαμβάνει πρόσθετο αλάτι, η εκτίμηση μπορεί να είναι χαμηλή.':'Η EFSA δίνει ως αναφορά για ενήλικες 250 mg EPA και DHA μαζί. Το φυτικό ω-3 (ALA) δεν προστίθεται εδώ.'
- return {title,u,val:shown,goal,color,msg,sub:shown+' '+u+(salt?' · όριο &lt; '+fmt(goal)+' g':' EPA + DHA · στόχος '+fmt(goal)+' mg'),body:(gaps?'<p>⚠ Λείπει το αλάτι για τα παρακάτω τρόφιμα. Το σύνολο μπορεί να είναι μεγαλύτερο.</p>'+gaps:'')+'<details><summary>Πώς υπολογίζεται;</summary><p>'+info+'</p></details>'+(!salt&&d.list.some(x=>x.i>=MY&&omega(x.i)==null)?'<p>Λείπουν τιμές EPA και DHA από δικά σου τρόφιμα. Για ψάρι μπορείς να επιλέξεις την αντίστοιχη εγγραφή της βάσης με το μολύβι.</p>':'')+'<h3>Από όσα κατέγραψες</h3>'+sources(d.list,f,u)}
+ return {title,u,val:shown,goal,color,msg,sub:shown+' '+u+(salt?' · όριο &lt; '+fmt(goal)+' g':' EPA + DHA · στόχος '+fmt(goal)+' mg'),body:(salt?sweatNote(d):'')+(gaps?'<p>⚠ Λείπει το αλάτι για τα παρακάτω τρόφιμα. Το σύνολο μπορεί να είναι μεγαλύτερο.</p>'+gaps:'')+'<details><summary>Πώς υπολογίζεται;</summary><p>'+info+'</p></details>'+(!salt&&d.list.some(x=>x.i>=MY&&omega(x.i)==null)?'<p>Λείπουν τιμές EPA και DHA από δικά σου τρόφιμα. Για ψάρι μπορείς να επιλέξεις την αντίστοιχη εγγραφή της βάσης με το μολύβι.</p>':'')+'<h3>Από όσα κατέγραψες</h3>'+sources(d.list,f,u)}
 }
 function nutrients(d){
  const male=+data.profile.sex===2,known=!!+data.profile.sex
@@ -1049,6 +1112,7 @@ function todayTips(hour=new Date().getHours()){
  const topic={'Οστεοπόρωση':'Ασβέστιο','Πίεση':'Αλάτι','LDL':'Κορεσμένα','Lp(a)':'Κορεσμένα'}
  const distinct=notes.filter(x=>{const key=topic[x.split(' ')[0]];return !key||!picks.some(a=>a.name.includes(key))})
  if(alerts.length||distinct.length)html+='<h3>Για την υγεία σου</h3>'+alerts.map(x=>'<p class="attention"><b>⚠ '+x+'</b></p>').join('')+distinct.map(x=>'<p>'+x+'</p>').join('')
+ html+=sweatNote(d)
  markHealth(d)
  readCard('Τι μπορώ να βελτιώσω σήμερα;',html+aiPanel(1,date,date).replace('Θέλεις να εμβαθύνεις;','Ιδέες για το επόμενο γεύμα').replace('Ανάλυση με AI','Τι προτείνει η AI;'))
 }
@@ -1077,24 +1141,27 @@ function meanChart(entries){
 }
 function renderChart(title,values){
  if(!values.some(Boolean))return '<section class="box nutrChart"><h2>'+title+'</h2><p class="chartUnavailable">Δεν υπάρχουν ακόμη αρκετά δεδομένα για το ραβδόγραμμα.</p></section>'
- const max=Math.max(100,...values.filter(Boolean).map(a=>a.v)),step=max<=250?50:Math.ceil(max/5/50)*50,top=Math.max(150,Math.ceil(max/step)*step)
+ const step=50,top=200
  const W=480,Y=230,left=40,right=473,H=198,scale=H/top,dx=43
  const y=v=>Y-v*scale
  const ticks=Array.from({length:Math.round(top/step)+1},(_,i)=>i*step)
  let svg='<svg role="img" aria-label="'+title+' · ποσοστό τιμής αναφοράς" viewBox="0 0 480 370" xmlns="http://www.w3.org/2000/svg">'
  for(const n of ticks)svg+='<line x1="'+left+'" y1="'+y(n)+'" x2="'+right+'" y2="'+y(n)+'" stroke="#183a34" opacity=".14" stroke-dasharray="4 4"/><text x="36" y="'+(y(n)+4)+'" text-anchor="end" font-size="12" fill="#183a34">'+n+'%</text>'
+ svg+='<line x1="'+left+'" y1="'+y(100)+'" x2="'+right+'" y2="'+y(100)+'" stroke="#183a34" stroke-width="2.1" stroke-dasharray="7 4"/>'
  values.forEach((a,i)=>{
   const cx=62+i*dx,limit=i===3||i===6
   if(a){
-   const v=a.v,c=limit?(i===6?v>=100:v>100)?'#dc4545':'#e99a39':'#3988d6'
-   svg+='<rect x="'+(cx-13)+'" y="'+y(v)+'" width="26" height="'+Math.max(0,v*scale)+'" rx="3" fill="'+c+'"><title>'+chartNames[i]+': '+(a.partial?'τουλάχιστον ':'')+fmt(v)+'%'+(a.count!=null?' · '+a.count+'/'+a.total+' ημέρες':'')+'</title></rect>'
-   svg+='<text x="'+cx+'" y="'+(y(v)-6)+'" text-anchor="middle" fill="'+(c==='#dc4545'?c:'#183a34')+'" font-size="11.5" font-weight="700">'+(a.partial?'≥':'')+Math.round(v)+'%</text>'
+   const actual=a.v,v=Math.min(200,actual),c=limit?(i===6?actual>=100:actual>100)?'#dc4545':'#e99a39':'#3988d6'
+   svg+='<rect x="'+(cx-13)+'" y="'+y(v)+'" width="26" height="'+Math.max(0,v*scale)+'" rx="3" fill="'+c+'"><title>'+chartNames[i]+': '+(a.partial?'τουλάχιστον ':'')+fmt(actual)+'%'+(a.count!=null?' · '+a.count+'/'+a.total+' ημέρες':'')+'</title></rect>'
+   const label=(actual>200?'↑':'')+(a.partial?'≥':'')+Math.round(actual).toLocaleString('el-GR')+'%'
+   const pos=y(v)-6
+   svg+='<text x="'+cx+'" y="'+(Math.abs(pos-y(100))<10?y(100)-10:pos)+'" text-anchor="middle" fill="'+(c==='#dc4545'?c:'#183a34')+'" font-size="11.5" '+(label.length>=6?'textLength="39" lengthAdjust="spacingAndGlyphs"':'')+' font-weight="700">'+label+'</text>'
   }else svg+='<text x="'+cx+'" y="'+(Y-8)+'" text-anchor="middle" fill="#596965" font-size="14">—</text>'
   svg+='<text x="'+cx+'" y="'+(Y+14)+'" transform="rotate(-65 '+cx+' '+(Y+14)+')" text-anchor="end" font-size="15" font-weight="650" fill="#183a34">'+chartNames[i]+'</text>'
  })
- if(!ticks.includes(100))svg+='<text x="36" y="'+(y(100)+4)+'" text-anchor="end" font-size="12" fill="#183a34">100%</text>'
- svg+='<line x1="'+left+'" y1="'+y(100)+'" x2="'+right+'" y2="'+y(100)+'" stroke="#183a34" stroke-width="2.1" stroke-dasharray="7 4"/><path d="M'+left+' 18V'+Y+'H'+right+'" stroke="#183a34" stroke-width="1.5" fill="none"/></svg>'
+ svg+='<path d="M'+left+' 18V'+Y+'H'+right+'" stroke="#183a34" stroke-width="1.5" fill="none"/></svg>'
  const notes=[]
+ if(values.some(a=>a?.v>200))notes.push('↑ Η μπάρα σταματά στο 200%. Πάνω της βλέπεις το πραγματικό ποσοστό.')
  if(values.some(a=>a?.partial))notes.push('≥: λείπουν τιμές, το ποσοστό μπορεί να είναι μεγαλύτερο.')
  if(values.some(a=>a?.count!=null&&a.count<a.total))notes.push('Όπου λείπουν στοιχεία, ο μέσος όρος βασίζεται στις ημέρες με διαθέσιμη τιμή.')
  return '<section class="box nutrChart"><h2>'+title+'</h2>'+svg+'<div class="chartKey"><i></i>Επιθυμητές χαμηλές τιμές</div>'+ (notes.length?'<small class="chartNote">'+notes.join(' ')+'</small>':'')+'<details class="guide"><summary>Πώς υπολογίζονται τα ποσοστά;</summary><p>Η διακεκομμένη γραμμή είναι το 100% της αναφοράς. Για υδατάνθρακες και συνολικά λιπαρά το 100% είναι ο προσωπικός στόχος ή το πάνω άκρο του αυτόματου εύρους. Για κορεσμένα και αλάτι είναι τα ενεργά όρια. Για τα μικροθρεπτικά είναι οι πέντε στόχοι. Η παύλα σημαίνει άγνωστη τιμή.</p></details></section>'
@@ -1323,7 +1390,7 @@ function verifyBackup(b){
  checkProfile(d.profile);ok(obj(d.days))
  if(d.goals!==undefined){ok(obj(d.goals));for(const [k,v] of Object.entries(d.goals))ok(validDate(k)&&[0,1,2].includes(v))}
  for(const [k,day] of Object.entries(d.days)){
- ok(validDate(k));fields(day,['done','list','moves','routine'])
+ ok(validDate(k));fields(day,['done','list','moves','routine','priorRoutine']);if(day.priorRoutine!==undefined)checkProfile(day.priorRoutine,true)
  ok(typeof day.done==='boolean'&&Array.isArray(day.list))
  if(day.routine!==undefined)checkProfile(day.routine,true)
  for(const x of day.list){
@@ -1336,7 +1403,7 @@ function verifyBackup(b){
  if(day.moves!==undefined){
  ok(Array.isArray(day.moves))
  for(const a of day.moves){
- fields(a,['type','min','extra','kcal'])
+ fields(a,['type','min','extra','kcal','sweat']);if(a.sweat!==undefined)ok(Number.isInteger(a.sweat)&&num(a.sweat,0,3))
  ok(Number.isInteger(a.type)&&types[a.type]&&Number.isInteger(a.min)&&num(a.min,1,1440)&&typeof a.extra==='boolean'&&num(a.kcal))
  }
  }
@@ -1381,6 +1448,7 @@ function profile(single=false){track(single?'routine':'profile');
  ${single?'<h2>Αλλαγή μόνο για αυτή την ημέρα</h2>':`<p>Εκτίμηση για ενήλικες</p><label for="sex">Φύλο</label><select id="sex">${options(['Επιλογή','Γυναίκα','Άνδρας'],p.sex||0)}</select>${[['age','Ηλικία',18,120],['height','Ύψος (cm)',50,260],['weight','Βάρος (kg)',20,500]].map(([k,t,a,b])=>`<label for="${k}">${t}</label><input id="${k}" type="number" step="${k=='age'?1:0.1}" min="${a}" max="${b}" value="${p[k]||''}">`).join('')}`}
  ${single?'':`<div class="goalPanel"><label for="aim">Ο στόχος μου</label><select id="aim">${options(['Θέλω να διατηρήσω το βάρος μου','Θέλω να αδυνατίσω','Θέλω να αυξήσω το βάρος μου'],p.aim||0)}</select><small id="aimInfo" aria-live="polite"></small></div>`}
  ${single?'':customLimits(p)+healthForm(p)}
+ <p class="hint">Η εργασία, τα βήματα και η ορθοστασία μετρούν και στις Τάσεις.</p>
  <p class="hint">Χρησιμοποίησε − και + ή ξεκλείδωσε τη μπάρα με «Ρύθμιση». Άφησε έξω τα βήματα της προπόνησης.</p>
  ${habits.map(([k,t,b,s,a])=>`<label for="${k}">${t} · <output>${p[k]??a}</output></label><div class="adjust"><button type="button" aria-label="Μείωση · ${t}" onclick="adjustValue('${k}',-1)">−</button><input disabled id="${k}" type="range" min="0" max="${b}" step="${s}" value="${p[k]??a}" oninput="showValue(this)" onchange="lockRanges()"><button type="button" aria-label="Αύξηση · ${t}" onclick="adjustValue('${k}',1)">+</button></div><button style="width:100%;min-height:44px;padding:6px;font-size:14px" type="button" aria-pressed="false" onclick="toggleRange('${k}')">Ρύθμιση</button>${k==='work'?'<p><b id="workName"></b></p><small id="workExample"></small>':''}`).join('')}
  <p id="walkInfo" class="hint"></p><div id="estimate" aria-live="polite"></div>
@@ -1407,6 +1475,10 @@ function profile(single=false){track(single?'routine':'profile');
  for(const k in limits32)if(f[k])f[k]=+f[k]
  const plan=intake(f,{},date,true)
  if(!+f.Kcal&&+f.aim&&(!plan.target||plan.why)){$('msg').textContent=plan.why||'Συμπλήρωσε όλα τα στοιχεία του προφίλ για αλλαγή βάρους.';return}
+ // Freeze prior profile habits only when changing the usual routine.
+ if(habits.some(([k])=>+data.profile[k]!==+f[k]))for(const [k,old] of Object.entries(data.days)){
+  if(k<today()&&!old.priorRoutine)old.priorRoutine=Object.fromEntries(habits.filter(([id])=>data.profile[id]!=null).map(([id])=>[id,data.profile[id]]))
+ }
  data.goals=data.goals||{};data.goals[today()]=+f.aim;data.profile=f
  }
  save();previousPage()
@@ -1421,11 +1493,12 @@ function openMove(i=-1){
  level=a?.type>=12?(a.type-12)%5+1:3
  const selected=old?a.type:a?.type===4?4:(a?.type??14)-level+1
  $('move').innerHTML=`<form onsubmit="storeMove(event)"><h2>${a?'Διόρθωση':'Προσθήκη'} δραστηριότητας</h2>
- <label for="kind">Δραστηριότητα</label><select id="kind" onchange="changeKind()">${[...(old?[a.type]:[]),...scales.map((_,j)=>12+5*j),4].map(k=>`<option value="${k}" ${k===selected?'selected':''}>${k===4?'Ρολόι · ενεργές kcal':k<12?types[k][0]+' (αρχική)':scales[(k-12)/5][0]}</option>`).join('')}</select>
+ <label for="kind">Δραστηριότητα</label><select id="kind" onchange="selectKind33()">${[...(old?[a.type]:[]),...scales.map((_,j)=>12+5*j),4].map(k=>`<option value="${k}" ${k===selected?'selected':''}>${k===4?'Ρολόι · ενεργές kcal':k<12?types[k][0]+' (αρχική)':scales[(k-12)/5][0]}</option>`).join('')}</select>
  <small id="oldMove">Παλιά εγγραφή. Επίλεξε ξανά δραστηριότητα για την κλίμακα 1–5.</small>
  <div id="levels"><label>Ένταση</label><div role="group" aria-label="Ένταση από 1 έως 5">${[1,2,3,4,5].map(n=>`<button type="button" onclick="changeKind(${n})">${n}</button>`).join('')}</div><div id="effort"></div></div>
   <label for="mins">Διάρκεια σε λεπτά</label><input id="mins" type="number" step="1" min="1" max="1440" required value="${a?.min??30}">
  <div id="manual"><label for="cal">Ενεργές kcal από ρολόι</label><input id="cal" type="number" min="1" step="any" value="${a?.kcal||''}"><small>Μόνο οι επιπλέον θερμίδες αυτής της δραστηριότητας.</small></div>
+ <label for="sweat">Πόσο ίδρωσες; <small>Προαιρετικό</small></label><select id="sweat"><option value="">Δεν δηλώνω</option>${sweatLabels.map((t,j)=>`<option value="${j}" ${a?.sweat===j?'selected':''}>${'💧'.repeat(j)} ${t}</option>`).join('')}</select>
  <div id="burn" role="status"></div>
  <label class="opt"><input type="checkbox" id="extra" ${a&&!a.extra?'':'checked'}> Πρόσθεσε τις θερμίδες στη μέρα μου</label>
  <small>Βγάλε το ✓ αν η δραστηριότητα μετρά ήδη στη ρουτίνα σου. Κατάγραψέ τη μόνο μία φορά.</small><p role="alert" id="err"></p>
@@ -1450,7 +1523,7 @@ let level=3
 function moveType(){const k=+$('kind').value;return k<12?k:k+level-1}
 function draftMove(){
  const type=moveType()
- return {type,min:+$('mins').value,extra:$('extra').checked,kcal:type===4?+$('cal').value:0}
+ return {type,...($('sweat').value===''?{}:{sweat:+$('sweat').value}),min:+$('mins').value,extra:$('extra').checked,kcal:type===4?+$('cal').value:0}
 }
 function changeKind(n=level){
  level=n
@@ -1475,7 +1548,7 @@ function storeMove(e){
 }
 function dropMove(i){let d=day();d.moves.splice(i,1);d.done=false;if(!d.list.length&&!d.moves.length&&!d.routine)delete data.days[date];save();results()}
 function movesView(d){
- $('moves').innerHTML=acts(d).map((a,i)=>`<div class="row item"><div style="flex:1">${types[a.type][0]}<br><small>${a.min} λεπτά · ${!a.extra?'Συνήθης':extra(a,data.profile)==null?'Χρειάζεται βάρος':'≈ +'+Math.round(extra(a,data.profile))+' kcal'}</small></div><button aria-label="Διόρθωση δραστηριότητας" onclick="openMove(${i})">✎</button><button aria-label="Διαγραφή δραστηριότητας" onclick="dropMove(${i})">×</button></div>`).join('')
+ $('moves').innerHTML=acts(d).map((a,i)=>`<div class="row item"><div style="flex:1">${types[a.type][0]}<br><small>${a.min} λεπτά${a.sweat==null?'':' · Ιδρώτας · '+sweatLabels[a.sweat]} · ${!a.extra?'Συνήθης':extra(a,data.profile)==null?'Χρειάζεται βάρος':'≈ +'+Math.round(extra(a,data.profile))+' kcal'}</small></div><button aria-label="Διόρθωση δραστηριότητας" onclick="openMove(${i})">✎</button><button aria-label="Διαγραφή δραστηριότητας" onclick="dropMove(${i})">×</button></div>`).join('')
 }
 
 function showValue(el){el.parentElement.previousElementSibling.querySelector('output').value=el.value;refresh()}
