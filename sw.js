@@ -1,10 +1,16 @@
-const VERSION='0.31'
+const VERSION='0.32'
 const prefix='diatrofi-pwa-',cacheName=prefix+VERSION
 const files=['index.html','foods.js','manifest.webmanifest','icon-192.png','icon-512.png','plate-maskable.png','apple-touch-icon.png']
 const url=x=>new URL(x,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
  await c.addAll(files.map(x=>new Request(url(x),{cache:'reload'})))
+ const page=await (await c.match(url('index.html'))).text()
+ const foods=await (await c.match(url('foods.js'))).text()
+ if(!page.includes('Έκδοση '+VERSION)||!foods.includes('"release":"'+VERSION+'"')){
+  await caches.delete(cacheName)
+  throw new Error('Pending deployment')
+ }
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
